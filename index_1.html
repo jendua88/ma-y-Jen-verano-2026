@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>El Gran Viaje 2026 — Mamá & yo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1B3A5C; --gold:#C9A84C; --gold-light:#F5EDD6;
+  --cream:#FDFAF4; --warm:#F7F2E8; --text:#1A1A1A;
+  --muted:#6B6560; --border:rgba(27,58,92,0.12);
+  --green:#2D6A4F; --green-bg:#EAF4EE;
+  --red:#9B2226; --red-bg:#FDECEA;
+  --orange:#B5480F; --orange-bg:#FEF0E6;
+  --purple:#5C3D8A; --purple-bg:#F0EBF8;
+  --blue:#185FA5; --blue-bg:#EAF4FB;
+  --teal:#1B7A6E; --teal-bg:#E0F4F1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;max-width:480px;margin:0 auto;padding-bottom:80px}
+
+/* COVER */
+.cover{background:var(--navy);color:white;padding:48px 24px 40px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(201,168,76,0.15)}
+.cover::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.cover-flag{font-size:36px;margin-bottom:12px;display:block}
+.cover-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1.1;color:white;margin-bottom:8px}
+.cover-sub{color:var(--gold);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px}
+.cover-dates{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.9}
+.cover-dates span{color:rgba(255,255,255,0.9)}
+
+/* HOTELS */
+.hotels-banner{background:var(--gold);padding:14px 20px;display:flex;gap:10px}
+.hotel-card{flex:1;background:white;border-radius:8px;padding:10px 12px}
+.hotel-card .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+.hotel-card .name{font-size:12px;font-weight:600;color:var(--navy);line-height:1.3}
+.hotel-card .dates{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* FLIGHTS */
+.flights-section{background:var(--navy);padding:18px 20px;color:white}
+.flights-title{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:10px;font-weight:600}
+.flight-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px}
+.flight-row:last-child{border-bottom:none}
+.flight-code{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:12px;min-width:68px}
+.flight-route{color:rgba(255,255,255,0.9);flex:1}
+.flight-date{font-size:11px;color:rgba(255,255,255,0.5);text-align:right;white-space:nowrap}
+
+/* CHECKLIST */
+.checklist-section{background:white;margin:12px 16px;border-radius:12px;padding:14px;border:1px solid var(--border)}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);font-weight:600;margin-bottom:10px}
+.resv-item{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.resv-item:last-child{border-bottom:none}
+.resv-check{width:18px;height:18px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.resv-check.done{background:var(--green);border-color:var(--green);color:white;font-size:11px}
+.resv-text{flex:1;color:var(--text);line-height:1.4}
+.resv-text .warn{color:var(--red);font-size:11px}
+.resv-link{color:var(--navy);font-size:11px;text-decoration:none;display:block;margin-top:2px}
+
+/* DEST NAV */
+.dest-nav{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--navy);position:sticky;top:0;z-index:200}
+.dest-nav::-webkit-scrollbar{display:none}
+.dest-pill{flex-shrink:0;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);cursor:pointer;transition:all 0.15s;white-space:nowrap;background:transparent}
+.dest-pill.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* DAY NAV */
+.day-nav-wrap{background:white;border-bottom:1px solid var(--border);position:sticky;top:40px;z-index:100;display:none}
+.day-nav-wrap.visible{display:block}
+.day-nav{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.day-nav::-webkit-scrollbar{display:none}
+.day-pill{flex-shrink:0;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.15s;white-space:nowrap;background:white}
+.day-pill.active{background:var(--navy);color:white;border-color:var(--navy)}
+
+/* DEST SECTIONS */
+.dest-section{display:none}
+.dest-section.visible{display:block}
+
+/* DAY SECTIONS */
+.day-section{display:none;padding:0 16px}
+.day-section.visible{display:block}
+
+.day-header{padding:18px 0 10px;border-bottom:2px solid var(--gold);margin-bottom:14px}
+.day-num{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);font-weight:600;margin-bottom:3px}
+.day-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);line-height:1.2;margin-bottom:3px}
+.day-subtitle{font-size:12px;color:var(--muted)}
+.day-zone{font-size:11px;color:var(--gold);font-weight:600;margin-top:6px}
+
+/* CONFIRMED BOX */
+.confirmed-box{background:var(--green-bg);border:1px solid rgba(45,106,79,0.2);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.confirmed-box .label{font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.confirmed-item{font-size:12px;color:var(--green);line-height:1.5;padding:2px 0}
+
+/* RESV ALERT */
+.resv-box{background:var(--red-bg);border:1px solid rgba(155,34,38,0.2);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.resv-box .label{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.resv-box-item{font-size:12px;color:var(--red);line-height:1.5;padding:2px 0}
+
+/* STOP CARDS */
+.stop-card{background:white;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;overflow:hidden}
+.stop-img{width:100%;height:150px;object-fit:cover;display:block;background:var(--warm)}
+.stop-img-err{display:none}
+.stop-body{padding:12px 14px 11px}
+.stop-type-badge{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px}
+.type-desayuno{background:var(--orange-bg);color:var(--orange)}
+.type-cena,.type-almuerzo,.type-comida{background:var(--green-bg);color:var(--green)}
+.type-pitstop,.type-bar{background:var(--purple-bg);color:var(--purple)}
+.type-tour,.type-bici,.type-barco{background:var(--blue-bg);color:var(--blue)}
+.type-tienda{background:#FEF9EC;color:#8B6914}
+.type-museo,.type-galeria{background:var(--purple-bg);color:var(--purple)}
+.type-paseo,.type-arquitectura,.type-spot{background:var(--blue-bg);color:var(--navy)}
+.type-vuelo,.type-tren{background:var(--blue-bg);color:var(--blue)}
+.type-hotel{background:var(--warm);color:var(--navy)}
+.type-boda{background:var(--gold-light);color:var(--navy)}
+.type-alerta{background:var(--red-bg);color:var(--red)}
+
+.stop-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:3px;line-height:1.3}
+.stop-barrio{font-size:11px;color:var(--muted);margin-bottom:8px}
+.confirmed-tag{display:inline-block;background:var(--green-bg);color:var(--green);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:6px}
+.stop-alert{background:var(--red-bg);border:1px solid rgba(155,34,38,0.2);border-radius:6px;padding:7px 10px;font-size:11px;color:var(--red);margin-bottom:8px;line-height:1.4}
+.stop-what{font-size:12px;color:var(--text);line-height:1.5;padding:9px 11px;background:var(--warm);border-radius:7px;margin-bottom:7px}
+.stop-fact{font-size:11px;color:var(--muted);line-height:1.5;padding:7px 10px;border-left:2px solid var(--gold);margin-bottom:9px;font-style:italic}
+.stop-links{display:flex;gap:7px;flex-wrap:wrap}
+.stop-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:5px 11px;border-radius:6px;text-decoration:none;border:1px solid var(--border);color:var(--navy);background:white;transition:background 0.1s}
+.stop-link:active{background:var(--warm)}
+.stop-link.ig{border-color:#E1306C;color:#E1306C}
+.stop-link.maps{border-color:#4285F4;color:#4285F4}
+.stop-link.book{background:var(--navy);color:white;border-color:var(--navy)}
+.stop-link svg{width:13px;height:13px;flex-shrink:0}
+
+/* RECS PAGE */
+.recs-section{padding:0 16px}
+.rec-dest-header{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);padding:20px 0 8px;border-bottom:2px solid var(--gold);margin-bottom:14px}
+.rec-cat-title{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.07em;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.rec-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}
+.rec-item:last-child{border-bottom:none}
+.rec-img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--warm)}
+.rec-body{flex:1;min-width:0}
+.rec-name{font-size:13px;font-weight:600;color:var(--navy);line-height:1.3;margin-bottom:2px}
+.rec-info{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:5px}
+.rec-links{display:flex;gap:6px;flex-wrap:wrap}
+.rec-link{font-size:10px;font-weight:500;padding:3px 8px;border-radius:5px;text-decoration:none;border:1px solid var(--border);color:var(--navy)}
+.rec-link.ig{border-color:#E1306C;color:#E1306C}
+.rec-link.maps{border-color:#4285F4;color:#4285F4}
+
+/* FOOTER */
+.footer{text-align:center;padding:20px 16px;font-size:11px;color:var(--muted)}
+.footer span{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="cover-flag">🌍</span>
+  <div class="cover-title">El Gran<br>Viaje 2026</div>
+  <div class="cover-sub">Mamá &amp; yo · Guía completa</div>
+  <div class="cover-dates">
+    <span>Ámsterdam</span> · 25–27 Mayo &amp; 6–9 Jun<br>
+    <span>Menorca</span> · 27 Mayo – 1 Jun<br>
+    <span>Copenhague</span> · 1–6 Jun<br>
+    <span>24 Mayo – 10 Junio 2026 · 17 días</span>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<div class="hotels-banner">
+  <div class="hotel-card">
+    <div class="label">AMS 1 · 25–27 Mayo</div>
+    <div class="name">Kimpton De Witt</div>
+    <div class="dates">Conf. 66257455</div>
+  </div>
+  <div class="hotel-card">
+    <div class="label">Menorca · 27 May–1 Jun</div>
+    <div class="name">Santa Ponsa Fontenille</div>
+    <div class="dates">Alaior · pendiente conf.</div>
+  </div>
+</div>
+<div class="hotels-banner" style="padding-top:0">
+  <div class="hotel-card">
+    <div class="label">CPH · 1–6 Jun</div>
+    <div class="name">The Square Copenhagen</div>
+    <div class="dates">Rådhuspladsen</div>
+  </div>
+  <div class="hotel-card">
+    <div class="label">AMS 2 · 6–9 Jun</div>
+    <div class="name">Tivoli Doelen</div>
+    <div class="dates">Conf. 5460SF005894</div>
+  </div>
+</div>
+
+<!-- FLIGHTS -->
+<div class="flights-section">
+  <div class="flights-title">✈ Vuelos confirmados</div>
+  <div class="flight-row"><div class="flight-code">AM0025</div><div class="flight-route">CDMX → AMS · Business</div><div class="flight-date">Dom 24 Mayo 22:20</div></div>
+  <div class="flight-row"><div class="flight-code">VY8307+3726</div><div class="flight-route">AMS → BCN → Menorca</div><div class="flight-date">Mié 27 Mayo</div></div>
+  <div class="flight-row"><div class="flight-code">VY3701+1872</div><div class="flight-route">MAH → BCN → CPH</div><div class="flight-date">Lun 1 Jun 08:25</div></div>
+  <div class="flight-row"><div class="flight-code">KL1270</div><div class="flight-route">CPH → AMS</div><div class="flight-date">Sáb 6 Jun 11:45</div></div>
+  <div class="flight-row"><div class="flight-code">AM0026</div><div class="flight-route">AMS → CDMX · Business</div><div class="flight-date">Mar 9 Jun 22:00</div></div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="checklist-section">
+  <div class="section-label">📌 Reservaciones pendientes</div>
+  <div id="resv-list"></div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="dest-nav" id="destNav">
+  <div class="dest-pill active" onclick="showDest('ams1')">🇳🇱 AMS 1</div>
+  <div class="dest-pill" onclick="showDest('men')">🏝 Menorca</div>
+  <div class="dest-pill" onclick="showDest('cph')">🇩🇰 CPH</div>
+  <div class="dest-pill" onclick="showDest('ams2')">🇳🇱 AMS 2</div>
+  <div class="dest-pill" onclick="showDest('recs')">📋 Recs</div>
+</div>
+
+<div class="day-nav-wrap" id="dayNavWrap">
+  <div class="day-nav" id="dayNav"></div>
+</div>
+
+<!-- CONTENT -->
+<div id="main-content"></div>
+
+<div class="footer">Hecho con ❤ · <span>Mamá &amp; yo · El Gran Viaje 2026</span></div>
+
+<script>
+const IG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+const MP=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
+const BK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+
+// ── PHOTO URLS (Wikimedia Commons + specific sources) ──────────────────────
+const PHOTOS = {
+  // Amsterdam
+  'amsterdam_canals': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Herengracht_-_Huidenstraat_corner%2C_Amsterdam%2C_The_Netherlands_-_2010.jpg/800px-Herengracht_-_Huidenstraat_corner%2C_Amsterdam%2C_The_Netherlands_-_2010.jpg',
+  'dam_square': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Amsterdam_-_Royal_Palace_at_Dam_Square_%28explored%29.jpg/800px-Amsterdam_-_Royal_Palace_at_Dam_Square_%28explored%29.jpg',
+  'van_gogh': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
+  'vangogh_museum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Van_Gogh_Museum_Amsterdam_2019.jpg/800px-Van_Gogh_Museum_Amsterdam_2019.jpg',
+  'rijksmuseum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Rijksmuseum_2019.jpg/800px-Rijksmuseum_2019.jpg',
+  'stedelijk': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Stedelijk_Museum_Amsterdam.jpg/800px-Stedelijk_Museum_Amsterdam.jpg',
+  'nine_streets': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Nine_Streets_Amsterdam_Jordaan.jpg/800px-Nine_Streets_Amsterdam_Jordaan.jpg',
+  'jordaan': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Jordaan_-_Amsterdam_%2812%29.jpg/800px-Jordaan_-_Amsterdam_%2812%29.jpg',
+  'mokumboot': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Amsterdam_canal_boat.jpg/800px-Amsterdam_canal_boat.jpg',
+  'bloemenmarkt': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Bloemenmarkt_Amsterdam.JPG/800px-Bloemenmarkt_Amsterdam.JPG',
+  'magere_brug': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Magere_Brug%2C_Amsterdam.jpg/800px-Magere_Brug%2C_Amsterdam.jpg',
+  'red_light': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/De_Wallen_canal_-_Amsterdam%2C_Netherlands_-_panoramio_%2820%29.jpg/800px-De_Wallen_canal_-_Amsterdam%2C_Netherlands_-_panoramio_%2820%29.jpg',
+  'golden_bend': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Herengracht_-_Huidenstraat_corner%2C_Amsterdam%2C_The_Netherlands_-_2010.jpg/800px-Herengracht_-_Huidenstraat_corner%2C_Amsterdam%2C_The_Netherlands_-_2010.jpg',
+  'dancing_houses': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Amsterdam_Singel_near_Brouwersgracht.jpg/800px-Amsterdam_Singel_near_Brouwersgracht.jpg',
+  'vondelpark': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Vondelpark_-_Summer_in_Amsterdam.jpg/800px-Vondelpark_-_Summer_in_Amsterdam.jpg',
+  'peps': 'https://images.unsplash.com/photo-1515669097368-22e68427d265?w=600&q=80',
+  'toscanini': 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80',
+  'balthazars': 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80',
+  'rijsel': 'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80',
+  'pazzi': 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80',
+  'moeders': 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80',
+  'eggs_ben': 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80',
+  'leauf': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80',
+  'barparry': 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80',
+  'cafedetuin': 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80',
+  'saintjean': 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80',
+  'winkel43': 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80',
+  // Menorca
+  'macarella': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Cala_Macarella_menorca.jpg/800px-Cala_Macarella_menorca.jpg',
+  'macarelleta': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Macarelleta_menorca.jpg/800px-Macarelleta_menorca.jpg',
+  'cala_mitjana': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cala_Mitjana%2C_Menorca%2C_Spain.jpg/800px-Cala_Mitjana%2C_Menorca%2C_Spain.jpg',
+  'pregonda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Cala_Pregonda_-_Menorca.jpg/800px-Cala_Pregonda_-_Menorca.jpg',
+  'santa_ponsa': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Fontenille_Menorca.jpg/800px-Fontenille_Menorca.jpg',
+  'parroquia_mahon': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Iglesia_de_Santa_Mar%C3%ADa_de_Mah%C3%B3n_2.jpg/800px-Iglesia_de_Santa_Mar%C3%ADa_de_Mah%C3%B3n_2.jpg',
+  'isla_del_rey': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Illa_del_Rei_Menorca_2.jpg/800px-Illa_del_Rei_Menorca_2.jpg',
+  'puerto_mahon': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Mah%C3%B3n_port_Menorca.jpg/800px-Mah%C3%B3n_port_Menorca.jpg',
+  'ciudadela': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Ciutadella_de_Menorca_-_old_city.jpg/800px-Ciutadella_de_Menorca_-_old_city.jpg',
+  'faro_cavalleria': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Far_de_Cavalleria%2C_Menorca.jpg/800px-Far_de_Cavalleria%2C_Menorca.jpg',
+  'cova_xoroi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Cova_d%27en_Xoroi_Menorca.jpg/800px-Cova_d%27en_Xoroi_Menorca.jpg',
+  'menorca_food': 'https://images.unsplash.com/photo-1515669097368-22e68427d265?w=600&q=80',
+  'seafood': 'https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=80',
+  'menorca_cala_generic': 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+  // Copenhagen
+  'nyhavn': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/2018_-_Nyhavn_on_sunset.jpg/800px-2018_-_Nyhavn_on_sunset.jpg',
+  'christiansborg': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Christiansborg_Slot_Copenhagen_2014_01.jpg/800px-Christiansborg_Slot_Copenhagen_2014_01.jpg',
+  'grundtvigs': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Grundtvig%27s_Church_interior.jpg/800px-Grundtvig%27s_Church_interior.jpg',
+  'grundtvigs_ext': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Grundtvigs_Church_Copenhagen.jpg/800px-Grundtvigs_Church_Copenhagen.jpg',
+  'louisiana': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Louisiana_Museum_of_Modern_Art.jpg/800px-Louisiana_Museum_of_Modern_Art.jpg',
+  'designmuseum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Designmuseum_Danmark_Copenhagen.jpg/800px-Designmuseum_Danmark_Copenhagen.jpg',
+  'round_tower': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Rundetaarn_top.jpg/800px-Rundetaarn_top.jpg',
+  'amalienborg': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Amalienborg_Slotsplads.jpg/800px-Amalienborg_Slotsplads.jpg',
+  'black_diamond': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Det_Kongelige_Bibliotek_Black_Diamond_Copenhagen.jpg/800px-Det_Kongelige_Bibliotek_Black_Diamond_Copenhagen.jpg',
+  'superkilen': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Superkilen_park_Copenhagen.jpg/800px-Superkilen_park_Copenhagen.jpg',
+  'kastellet': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Kastellet_Copenhagen.jpg/800px-Kastellet_Copenhagen.jpg',
+  'circle_bridge': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cirkelbroen_Copenhagen.jpg/800px-Cirkelbroen_Copenhagen.jpg',
+  'goboat': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Copenhagen_canal_boat.jpg/800px-Copenhagen_canal_boat.jpg',
+  'juno': 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80',
+  'hart': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80',
+  'banchina': 'https://images.unsplash.com/photo-1560717845-968823efbee1?w=600&q=80',
+  'barr': 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80',
+  'fiskebar': 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80',
+  'smorrrebrod': 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80',
+  'cph_generic': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/2018_-_Nyhavn_on_sunset.jpg/800px-2018_-_Nyhavn_on_sunset.jpg',
+};
+
+function getPhoto(key) {
+  return PHOTOS[key] || `https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80`;
+}
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+const DESTS = {
+  ams1: {
+    label:'🇳🇱 Ámsterdam 1',
+    days:[
+      { id:'ams1d1', num:'Día 1', date:'Lunes 25 Mayo', title:'Llegada', subtitle:'Peps · Red Light · Primer vistazo', zone:'Centrum · Amsterdam West · De Wallen',
+        confirmed:['Vuelo AM0025 · Sale Dom 24 Mayo 22:20 CDMX · Business Boeing 787-8 · Res. YBKFBH','Kimpton De Witt · Conf. 66257455 · Desayuno incluido · Check-in 15:00'],
+        resv:['Mokumboot — mokumboot.nl ⚠️ Reservar con anticipación · €97.50/2h · Máx 6'],
+        stops:[
+          { type:'vuelo', name:'✈️ Vuelo AM0025 CDMX → AMS', barrio:'Schiphol', photo:'amsterdam_canals',
+            what:'Sale Dom 24 Mayo 22:20 CDMX T2 → Llega Lun 25 Mayo 17:20 Schiphol. Tren al centro: piso -1 aeropuerto → Centraal 17 min / €5.40 / cada 10 min / pagar contactless.',
+            fact:'Business class Boeing 787-8. Vuelo directo único México–Países Bajos.',
+            ig:'https://www.instagram.com/aeromexico/', igH:'@aeromexico', maps:'https://maps.google.com/?q=Amsterdam+Airport+Schiphol' },
+          { type:'hotel', name:'🏨 Kimpton De Witt — Check-in', barrio:'Centrum / Singel', photo:'dam_square',
+            what:'Check-in desde 15:00. Pedir habitación con vista al canal. $100 USD crédito incluido. Checkout mié 27 a las 12:00.',
+            fact:'Edificio de 1884, ex sede del Nederlandsche Bank. VIP perks + desayuno incluido todos los días.',
+            ig:'https://www.instagram.com/kimptondewittt/', igH:'@kimptondewittt', maps:'https://maps.google.com/?q=Kimpton+De+Witt+Amsterdam', confirmed:true },
+          { type:'cena', name:'🍽️ Cena temprana — Peps', barrio:'Amsterdam West · Bilderdijkstraat 158H', photo:'peps',
+            what:'Tapas españolas para compartir. Vinos españoles. Abre desde 16h. Llegar ~17:30. Cena tranquila — cansadas del viaje. WALK-IN.',
+            fact:'Joya de barrio que los locales mantienen en secreto. Bilderdijkstraat es el Amsterdam West real. WALK-IN siempre.',
+            ig:'https://www.instagram.com/peps.amsterdam/', igH:'@peps.amsterdam', maps:'https://maps.google.com/?q=Peps+Amsterdam+Bilderdijkstraat+158' },
+          { type:'paseo', name:'🚶 Paseo Red Light District', barrio:'Centrum · De Wallen', photo:'red_light',
+            what:'Después de Peps — paseo de regreso al hotel. Caminar Oudezijds Voorburgwal y Achterburgwal. Solo ver y caminar. En mayo luz hasta las 21:30.',
+            fact:'De Wallen es el barrio rojo más antiguo de Europa — medieval, con canales del s.XVII. Absolutamente seguro para caminar de noche. 10 min del hotel.',
+            ig:'https://www.instagram.com/iamsterdam/', igH:'@iamsterdam', maps:'https://maps.google.com/?q=Red+Light+District+Amsterdam' },
+        ]
+      },
+      { id:'ams1d2', num:'Día 2', date:'Martes 26 Mayo', title:'Van Gogh · Bici · Toscanini', subtitle:'Museos · Jordaan · Cena confirmada', zone:'Grachtengordel · Museumkwartier · Jordaan · De 9 Straatjes',
+        confirmed:['Van Gogh Museum · 11:15 · 2x €25 + 2x audiotour €3.75 · QR en teléfono · Ticket #770115964603640077','TOSCANINI · 26 Mayo 20:30 · 2 personas · €40 depósito · ID: ifh1uAEdDw'],
+        resv:['Mokumboot — mokumboot.nl · Self-drive lancha eléctrica canales · €97.50/2h · Máx 6 · RESERVAR'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Eggs Benaddicted', barrio:'Grachtengordel · Prinsengracht 474', photo:'eggs_ben',
+            what:'Eggs Benedict signature. Holandesa real. Canal Prinsengracht afuera. Llegar antes de las 9:30. WALK-IN.',
+            fact:'Café dedicado exclusivamente a los huevos benedictinos frente a uno de los canales más bellos de Ámsterdam.',
+            ig:'https://www.instagram.com/eggsbenaddicted/', igH:'@eggsbenaddicted', maps:'https://maps.google.com/?q=Eggs+Benaddicted+Prinsengracht+474+Amsterdam' },
+          { type:'museo', name:'🎨 Van Gogh Museum ✅ 11:15', barrio:'Museumkwartier · Museumplein 6', photo:'vangogh_museum',
+            what:'Entrada directo — no taquilla. Mostrar QR en smartphone. Audiotour ya pagado. Estampas japonesas + galería de cartas en piso superior.',
+            fact:'Van Gogh vendió solo una pintura en vida. 820 cartas a su hermano Theo — el autorretrato emocional más completo de cualquier artista.', confirmed:true,
+            ig:'https://www.instagram.com/vangoghmuseum/', igH:'@vangoghmuseum', maps:'https://maps.google.com/?q=Van+Gogh+Museum+Amsterdam' },
+          { type:'barco', name:'⛵ Mokumboot — Lanchas eléctricas (self-drive)', barrio:'Canales Centrum / Jordaan', photo:'mokumboot',
+            what:'Lancha eléctrica sin licencia · Máx 6 personas · €97.50/2h. Tú manejas el bote. Llevar comida y vino. Navegar Herengracht, Prinsengracht y Keizersgracht. RESERVAR mokumboot.nl',
+            fact:'Sin licencia requerida. Lanchas eléctricas y silenciosas. Tú decides la ruta — el canal belt de Ámsterdam está declarado Patrimonio UNESCO desde 2010. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/mokumboot/', igH:'@mokumboot', maps:'https://maps.google.com/?q=Mokumboot+Amsterdam', bookUrl:'https://mokumboot.nl/en/home/' },
+          { type:'tienda', name:'🛍️ De 9 Straatjes — Diseño y paseo', barrio:'De 9 Straatjes', photo:'nine_streets',
+            what:'Frozen Fountain (Prinsengracht 645). Mendo (Berenstraat 11). Boekie Woekie (Berenstraat 16 — libros de artistas únicos). WALK-IN tiendas.',
+            fact:'Las 9 calles forman el vecindario del s.XVII más intacto de Ámsterdam. Cada edificio es patrimonio protegido.',
+            ig:'https://www.instagram.com/de9straatjes/', igH:'@de9straatjes', maps:'https://maps.google.com/?q=De+9+Straatjes+Amsterdam' },
+          { type:'pitstop', name:'🍷 PITSTOP — Bar Parry', barrio:'Jordaan — 1 calle de Toscanini', photo:'barparry',
+            what:'Walk-in. Vino por copa + tabla charcutería Abraham Kef. Abre Mar–Dom desde 16h. A una calle de Toscanini — aperitivo perfecto. WALK-IN.',
+            fact:'Bar hermano de Balthazar\'s Keuken. Puedes comprar botella en Wijnwinkel y pagar solo el descorche (€22.50). WALK-IN.',
+            ig:'https://www.instagram.com/bar_parry/', igH:'@bar_parry', maps:'https://maps.google.com/?q=Bar+Parry+Amsterdam+Jordaan' },
+          { type:'cena', name:'🍽️ Cena — TOSCANINI ✅ 20:30', barrio:'Jordaan · Lindengracht 75', photo:'toscanini',
+            what:'CONFIRMADA · 20:30 · 2 personas · €40 depósito · ID: ifh1uAEdDw. Burrata + tagliatelle hecho a mano. Llegar a tiempo.', confirmed:true,
+            fact:'Institución del Jordaan desde 1982. Chef hace el mercado en Albert Cuyp cada mañana. 40 años sin cambiar. CONFIRMADA — no cancelar.',
+            ig:'https://www.instagram.com/toscaninirestaurant/', igH:'@toscaninirestaurant', maps:'https://maps.google.com/?q=Toscanini+Amsterdam+Lindengracht+75' },
+        ]
+      },
+      { id:'ams1d3', num:'Día 3', date:'Miércoles 27 Mayo', title:'Jordaan · Vuelo a Menorca', subtitle:'Mañana libre · Vuelo 18:35 → Aterriza 23:35', zone:'Jordaan · Centrum · Schiphol',
+        confirmed:['Vuelo VY8307 AMS→BCN 18:35 + VY3726 BCN→MAH 22:40 · Llega 23:35'],
+        resv:['Todo walk-in hoy · Salir al aeropuerto ~15:30'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Saint-Jean Bakery', barrio:'Jordaan · Lindengracht 158', photo:'saintjean',
+            what:'Pistachio cruffin OBLIGATORIO — llegar antes de las 9am. Kouign amann o danish estacional. Abre todos los días 8–17h. WALK-IN.',
+            fact:'Bakery 100% plant-based en edificio patrimonial del s.XVII. Cola de locales encantados cada mañana.',
+            ig:'https://www.instagram.com/saintjeanbakery/', igH:'@saintjeanbakery', maps:'https://maps.google.com/?q=Saint-Jean+Bakery+Lindengracht+158+Amsterdam' },
+          { type:'spot', name:'🏠 Dancing Houses + Bloemenmarkt', barrio:'Singel Norte · Centrum', photo:'dancing_houses',
+            what:'Dancing Houses (Singel 2–6): casas inclinadas en distintas direcciones — parada de foto 5 min. Bloemenmarkt: pasear, no comprar bulbos.',
+            fact:'Único mercado flotante de flores del mundo. Las casas se construyeron sobre pilotes en suelo turboso — en 400 años el suelo se mueve.',
+            ig:'https://www.instagram.com/iamsterdam/', igH:'@iamsterdam', maps:'https://maps.google.com/?q=Singel+2+Amsterdam' },
+          { type:'comida', name:'🍽️ Comida pre-vuelo — No Nonsense', barrio:'Centrum · Geldersekade 5', photo:'toscanini',
+            what:'Comida honesta a precios honestos. Sopa del día + principal. 5 min de Centraal. Comer ~13h. WALK-IN.',
+            fact:'En edificio histórico de canal. Guardan mesas para walk-ins. WALK-IN siempre.',
+            ig:'https://www.instagram.com/restobar.nononsense/', igH:'@restobar.nononsense', maps:'https://maps.google.com/?q=No+Nonsense+Restobar+Amsterdam+Geldersekade' },
+          { type:'vuelo', name:'✈️ VY8307 + VY3726 AMS → BCN → MAH', barrio:'Schiphol → Barcelona → Menorca', photo:'amsterdam_canals',
+            what:'Salir al aeropuerto ~15:30. Tren Centraal→Schiphol 17 min. Sale 18:35. Conexión BCN 22:40. Llega Menorca 23:35.',
+            fact:'CONFIRMADO · Norma 10C/5C · Jennifer 10D/5D · Maleta 25kg. Conexión BCN T1: 1h45min.',
+            ig:'https://www.instagram.com/vueling/', igH:'@vueling', maps:'https://maps.google.com/?q=Amsterdam+Airport+Schiphol' },
+        ]
+      },
+    ]
+  },
+
+  men: {
+    label:'🏝 Menorca',
+    days:[
+      { id:'mend4', num:'Día 4', date:'Mié 27 Mayo — Llegada', title:'Llegada nocturna 23:35', subtitle:'Recoger coche · Santa Ponsa Fontenille', zone:'Aeropuerto MAH · Alaior',
+        confirmed:['Coche rental · Conf. 2425066 · Norma Aiza Patjane · Manual · 27 Mayo–1 Jun'],
+        resv:['Verificar bus de cortesía a medianoche — llamar conf. 2425066','Santa Ponsa Fontenille: avisar hora de llegada nocturna'],
+        stops:[
+          { type:'hotel', name:'🏨 Santa Ponsa Fontenille — Check-in nocturno', barrio:'Alaior · Camí de Llucalari', photo:'santa_ponsa',
+            what:'15–20 min del aeropuerto. Recepción 24h. Solo dormir. Desayuno desde 8am. Llevar licencia + tarjeta Norma para el coche.',
+            fact:'Hotel Relais & Châteaux en finca del s.XVIII con viñedo orgánico y 200+ hectáreas. Pendiente número de confirmación.',
+            ig:'https://www.instagram.com/fontenillemenorca/', igH:'@fontenillemenorca', maps:'https://maps.google.com/?q=Fontenille+Santa+Ponsa+Menorca' },
+        ]
+      },
+      { id:'mend5', num:'Día 5', date:'Jueves 28 Mayo', title:'Cala Macarella · PRE BODA 18h', subtitle:'Calas mañana · Café Balear · Isla del Rey', zone:'Sur · Ciutadella · Puerto Mahón · Isla del Rey',
+        confirmed:['PRE BODA · Ferry Puerto de Mahón 18:00 PUNTUAL · Isla del Rey · Vestimenta: Cóctel semi-formal'],
+        resv:['Café Balear Ciutadella — @cafebalear ⚠️ RESERVAR · Gambas rojas del día','Regresar hotel ~16:00 para arreglarse · Ferry a las 18:00 puntual'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Santa Ponsa Fontenille', barrio:'Alaior · Finca', photo:'santa_ponsa',
+            what:'Desayuno incluido 8–11am en terraza. Sobrassada, quesos menorquines, pastissets y zumo fresco. Hoy Pre Boda a las 18h.',
+            fact:'El viñedo fue plantado en 2019 con uvas autóctonas de Menorca. INCLUIDO.',
+            ig:'https://www.instagram.com/fontenillemenorca/', igH:'@fontenillemenorca', maps:'https://maps.google.com/?q=Fontenille+Santa+Ponsa+Menorca' },
+          { type:'spot', name:'🏖️ Cala Macarella + Macarelleta', barrio:'Sur · Ciutadella (35 min)', photo:'macarella',
+            what:'Salir ANTES de las 9:30am. Llevar esnórquel. Macarelleta: sendero 5 min a la derecha. Llevar agua y picnic — sin chiringuitos temprano.',
+            fact:'Una de las 10 mejores playas de España. Aguas turquesas por composición calcárea del fondo marino. PLAYA PÚBLICA.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Cala+Macarella+Menorca' },
+          { type:'almuerzo', name:'🍽️ Almuerzo — Café Balear ⭐', barrio:'Ciutadella · Plaça de Sant Joan 15', photo:'seafood',
+            what:'RESERVAR. Gambas rojas de Menorca cogidas esa mañana. Terraza frente al puerto viejo de Ciutadella.',
+            fact:'Las gambas se pescan a diario en aguas profundas del Mediterráneo menorquín. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/cafebalear/', igH:'@cafebalear', maps:'https://maps.google.com/?q=Café+Balear+Ciutadella+Menorca' },
+          { type:'paseo', name:'🛍️ Casco histórico Ciutadella', barrio:'Ciutadella · Centro', photo:'ciudadela',
+            what:'Plaza des Born, catedral, calles medievales. Papillon by Mónica Colomar si hay tiempo. Regresar al hotel ~16:00.',
+            fact:'Capital de Menorca hasta 1722 cuando los británicos trasladaron la capital a Mahón por el puerto natural.',
+            ig:'https://www.instagram.com/visitmenorca/', igH:'@visitmenorca', maps:'https://maps.google.com/?q=Ciutadella+Menorca' },
+          { type:'boda', name:'⛵ PRE BODA ✅ — Isla del Rey', barrio:'Puerto de Mahón', photo:'isla_del_rey',
+            what:'Ferry 18:00 PUNTUAL. Cóctel de bienvenida. Vestimenta cóctel semi-formal. Llegar al muelle 17:15 mínimo.',
+            fact:'La Isla del Rey fue hospital militar británico en el s.XVIII. Los ingleses introdujeron el gin en Menorca — de ahí el famoso Xoriguer de Mahón.', confirmed:true,
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Isla+del+Rey+Menorca' },
+        ]
+      },
+      { id:'mend6', num:'Día 6', date:'Viernes 29 Mayo', title:'Día libre · Calas · Ca Na Pilar', subtitle:'Cala Mitjana · Es Molí de Foc · Cena especial', zone:'Sur · Sant Climent · Es Migjorn Gran',
+        confirmed:[],
+        resv:['Ca Na Pilar (cena) — canapilar.com ⚠️ URGENTE · Se llena semanas antes','Es Molí de Foc (almuerzo) — +34 971 15 32 22','Cova d\'en Xoroi (opcional sunset) — covadenxoroi.com ~€15'],
+        stops:[
+          { type:'spot', name:'🏖️ Cala Mitjana + Mitjaneta', barrio:'Sur · Es Migjorn Gran (25 min)', photo:'cala_mitjana',
+            what:'Aparcar en Galdana y caminar 20 min por sendero. Esnórquel obligatorio. Mitjaneta: nadar o subir la montañita. Sin servicios — llevar todo.',
+            fact:'El acceso a pie la protege de las masas. Aguas tan claras que desde el sendero se ven los peces. PLAYA PÚBLICA.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Cala+Mitjana+Menorca' },
+          { type:'almuerzo', name:'🍽️ Almuerzo — Es Molí de Foc ⭐', barrio:'Sant Climent · C/ Sant Llorenç 65', photo:'menorca_food',
+            what:'RESERVAR +34 971 15 32 22. Arroz de sepia con costilla y pil-pil de calamar. Cerveza artesanal propia del molino.',
+            fact:'Desde 1996 en molino del s.XIX. Chef valenciano — por eso los arroces son extraordinarios. Guía Repsol. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/esmolidefoc/', igH:'@esmolidefoc', maps:'https://maps.google.com/?q=Es+Molí+de+Foc+Sant+Climent+Menorca' },
+          { type:'pitstop', name:'🌅 Cova d\'en Xoroi — Sunset (opcional)', barrio:'Cala\'n Porter', photo:'cova_xoroi',
+            what:'Ticket online ~€15–18. Sunset desde 19h. Bar en cuevas sobre acantilado con vista al Mediterráneo.',
+            fact:'Leyenda del pirata moro Xoroi que vivió años en estas cuevas. Bar único en el mundo en cuevas naturales sobre el mar.',
+            ig:'https://www.instagram.com/covadenxoroi/', igH:'@covadenxoroi', maps:'https://maps.google.com/?q=Cova+den+Xoroi+Menorca' },
+          { type:'cena', name:'🍽️ Cena — Ca Na Pilar ⭐', barrio:'Es Migjorn Gran · Avda. de la Mar 1', photo:'menorca_food',
+            what:'RESERVAR canapilar.com URGENTE. El cochinillo de Menorca: obligatorio. Arroz Ca Na Pilar. ~€35–50pp.',
+            fact:'Michelin Recommended. Chef Víctor Lidón ex-Abac (2⭐). Favorito #1 de T·Journeys en toda la isla. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/canapilarmenorca/', igH:'@canapilarmenorca', maps:'https://maps.google.com/?q=Ca+Na+Pilar+Es+Migjorn+Gran+Menorca' },
+        ]
+      },
+      { id:'mend7', num:'Día 7', date:'Sábado 30 Mayo', title:'💒 BODA', subtitle:'Ceremonia 12:30 · Parroquia Santa María · Cap Menorca', zone:'Alaior · Mahón · Cap Menorca',
+        confirmed:['BODA · Parroquia de Santa María · Mahón · 12:30 · Formal · mujeres zapatos cómodos para adoquín','Transporte al venue Cap Menorca · Regresos nocturnos cada hora'],
+        resv:[],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno de boda', barrio:'Alaior · Santa Ponsa Fontenille', photo:'santa_ponsa',
+            what:'Mañana tranquila. Desayuno hasta las 11am. Arreglarse con calma. Salir del hotel 11:45 máximo — 20 min al centro de Mahón.',
+            fact:'Solo 17 habitaciones. La mañana de boda en su terraza con campo menorquín en mayo.',
+            ig:'https://www.instagram.com/fontenillemenorca/', igH:'@fontenillemenorca', maps:'https://maps.google.com/?q=Fontenille+Santa+Ponsa+Menorca' },
+          { type:'boda', name:'💒 BODA ✅ — Parroquia de Santa María', barrio:'Mahón · Plaça de la Constitució', photo:'parroquia_mahon',
+            what:'Ceremonia 12:30. Plaza de la Constitución, centro de Mahón. Zapatos cómodos para el adoquín.', confirmed:true,
+            fact:'Fundada por Jaime I de Aragón en 1287. Órgano barroco de 3.006 tubos instalado en 1810 — uno de los más impresionantes de España.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Parroquia+Santa+Maria+Mahon+Menorca' },
+          { type:'boda', name:'🎊 BODA ✅ — Recepción Cap Menorca', barrio:'Cap Menorca', photo:'puerto_mahon',
+            what:'Transporte desde la parroquia. Regresos cada hora. Atardecer ~21:00. Solo disfrutar.', confirmed:true,
+            fact:'Cap Menorca: venue exclusivo con vistas al Mediterráneo. ~18–20°C en mayo.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Cap+Menorca+Mahon' },
+        ]
+      },
+      { id:'mend8', num:'Día 8', date:'Domingo 31 Mayo', title:'Post-boda · Norte · Faro', subtitle:'Cala Pregonda · Can Olga · Faro de Cavalleria', zone:'Norte · Es Mercadal · Cap de Cavalleria',
+        confirmed:[],
+        resv:['Can Olga (almuerzo) — @ca_nolga · Abre dom ✅','⚠️ ALERTA: Vuelo mañana 08:25 — maletas listas esta noche · Despertador 6:00am'],
+        stops:[
+          { type:'spot', name:'🏖️ Cala Pregonda', barrio:'Norte · Cap de Cavalleria (30 min)', photo:'pregonda',
+            what:'Llevar esnórquel OBLIGATORIO. Arena rojiza. Sin servicios, llevar todo. Camino de tierra al final. T·Journeys específico para ver peces.',
+            fact:'Arena rojizo-anaranjada por hierro en el substrato. Una de las calas más remotas y espectaculares de la isla. PLAYA PÚBLICA.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Cala+Pregonda+Menorca' },
+          { type:'almuerzo', name:'🍽️ Almuerzo — Can Olga ⭐', barrio:'Es Mercadal · C/ de Nou 19', photo:'menorca_food',
+            what:'RESERVAR. Menú del día — pide la recomendación del día. ~€25–35 con vino.',
+            fact:'Michelin Recommended. Favorito #2 T·Journeys. A los pies del Monte Toro (358m). RESERVA RECOMENDADA.',
+            ig:'https://www.instagram.com/ca_nolga/', igH:'@ca_nolga', maps:'https://maps.google.com/?q=Can+Olga+Es+Mercadal+Menorca' },
+          { type:'spot', name:'🌅 Faro de Cavalleria — Puesta de sol', barrio:'Norte · Cap de Cavalleria', photo:'faro_cavalleria',
+            what:'Copa de vino blanco desde el faro más al norte de Menorca. Llegar ~19:30. Camino de tierra.',
+            fact:'Construido 1857. En días claros se ven Mallorca y Francia. Paisaje lunar. WALK-IN.',
+            ig:'https://www.instagram.com/ilovemenorca/', igH:'@ilovemenorca', maps:'https://maps.google.com/?q=Faro+Cavalleria+Menorca' },
+        ]
+      },
+    ]
+  },
+
+  cph: {
+    label:'🇩🇰 Copenhague',
+    days:[
+      { id:'cphd9', num:'Día 9', date:'Lunes 1 Jun — Llegada', title:'Llegada CPH 16:30', subtitle:'VY3701+VY1872 · The Square · Cena', zone:'MAH · BCN · CPH T2 · Indre By',
+        confirmed:['VY3701 MAH→BCN 08:25 + VY1872 BCN→CPH T2 16:30 · Norma 11C · Jennifer 11D'],
+        resv:['⚠️ DESPERTADOR 6:00am · Checkout Santa Ponsa antes 7am · Coche devolver MAH aeropuerto','Høst o Pluto (cena llegada) — reservar hoestcph.dk / plutobar.dk'],
+        stops:[
+          { type:'vuelo', name:'✈️ VY3701+VY1872 MAH→BCN→CPH', barrio:'MAH · BCN T1 · CPH T2', photo:'cph_generic',
+            what:'DESPERTADOR 6am. Sale MAH 08:25 → BCN 09:20. Conexión BCN T1: 4h10min. Sale BCN 13:30 → CPH T2 16:30.',
+            fact:'CONFIRMADO · Norma 11C/5C · Jennifer 11D/5D. Metro CPH aeropuerto→Kongens Nytorv: 15 min / ~36 DKK.',
+            ig:'https://www.instagram.com/vueling/', igH:'@vueling', maps:'https://maps.google.com/?q=Copenhagen+Airport' },
+          { type:'hotel', name:'🏨 The Square — Check-in CPH', barrio:'Indre By · Rådhuspladsen', photo:'christiansborg',
+            what:'Metro M2 directo desde aeropuerto. The Square a 2 min de Kongens Nytorv. Check-in desde ~15:00.',
+            fact:'Rådhuspladsen es el km 0 de Dinamarca. Ubicación perfecta para caminar a todo.',
+            ig:'https://www.instagram.com/thesquarecopenhagen/', igH:'@thesquarecopenhagen', maps:'https://maps.google.com/?q=The+Square+Copenhagen+Rådhuspladsen' },
+          { type:'paseo', name:'🚶 Primer paseo · Strøget → Nyhavn', barrio:'Centrum · Nyhavn', photo:'nyhavn',
+            what:'Strøget: calle peatonal más larga de Europa. Nyhavn: caminar el canal completo, casas de colores, sentarse frente al agua. En junio luz hasta las 22h.',
+            fact:'Nyhavn construido en 1671. Hans Christian Andersen vivió en el nº 20, 67 y 18 en distintas épocas de su vida.',
+            ig:'https://www.instagram.com/visitcopenhagen/', igH:'@visitcopenhagen', maps:'https://maps.google.com/?q=Nyhavn+Copenhagen' },
+          { type:'cena', name:'🍽️ Cena — Høst (A) · Pluto (B) · Osteria 16 (C)', barrio:'Indre By · Nørre Farimagsgade', photo:'barr',
+            what:'Høst: escandinavo contemporáneo, ambiente cálido. RESERVAR hoestcph.dk. // Pluto: puerco y pastas (Ana Céspedes). RESERVAR. // Osteria 16: menú sin carta. RESERVAR.',
+            fact:'Høst ganó premio al mejor diseño de restaurante de Europa 2014. RESERVA en las tres opciones.',
+            ig:'https://www.instagram.com/hoestcph/', igH:'@hoestcph', maps:'https://maps.google.com/?q=Høst+Copenhagen+Nørre+Farimagsgade' },
+        ]
+      },
+      { id:'cphd10', num:'Día 10', date:'Martes 2 Jun', title:'Designmuseum · Bredgade · Tiendas', subtitle:'Diseño danés · Amalienborg · Illums · Cena', zone:'Frederiksberg · Bredgade · Frederiksstaden · Indre By',
+        confirmed:[],
+        resv:['Designmuseum Danmark — designmuseum.dk · Entrada online','Smørrebrød lunch — Aamanns (aamanns.dk) o Schonnemann (restaurantschonnemann.dk) ⚠️ Reservar','BOBE (cena A) — bobe.dk · Silberbauers walk-in primero'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Juno the Bakery (A) / Rondo (B)', barrio:'Frederiksberg · Gl. Kongevej 109', photo:'juno',
+            what:'Juno: cardamom bun + panecito salado con mantequilla (La joya — Ana Céspedes). Llegar antes de las 9am. // Rondo: pastisserie muy local. WALK-IN ambas.',
+            fact:'Juno fundada por Emil Glaser, ex-Noma. El cardamom bun es el pastel más replicado del mundo — el original sigue siendo imbatible.',
+            ig:'https://www.instagram.com/junothebakery/', igH:'@junothebakery', maps:'https://maps.google.com/?q=Juno+Bakery+Copenhagen+Gl+Kongevej' },
+          { type:'museo', name:'🎨 Designmuseum Danmark', barrio:'Bredgade · Frederiksstaden', photo:'designmuseum',
+            what:'2–2.5 horas. Sección de sillas danesas del s.XX extraordinaria. Salir caminando por Bredgade → Marmorkirken (gratis) → Amalienborg plaza + waterfront.',
+            fact:'Ocupa el antiguo Hospital Frederiks del s.XVIII — 200 años de hospital. ENTRADA ONLINE.',
+            ig:'https://www.instagram.com/designmuseum_dk/', igH:'@designmuseum_dk', maps:'https://maps.google.com/?q=Designmuseum+Danmark+Copenhagen' },
+          { type:'almuerzo', name:'🍽️ Almuerzo — Smørrebrød · Aamanns / Schonnemann', barrio:'Indre By', photo:'smorrrebrod',
+            what:'Aamanns (Øster Farimagsgade 10) o Schonnemann (Hauser Plads 16). Pide roast beef y camarones con mayonesa. RESERVAR.',
+            fact:'Smørrebrød: sándwich abierto danés del s.XIX en pan de centeno oscuro. En Schonnemann se sirve desde 1877. RESERVA RECOMENDADA.',
+            ig:'https://www.instagram.com/aamannscopenhagen/', igH:'@aamannscopenhagen', maps:'https://maps.google.com/?q=Aamanns+Copenhagen' },
+          { type:'tienda', name:'🛍️ Illums Bolighus + HAY House + Henrik Vibskov', barrio:'Indre By · Amagertorv', photo:'nine_streets',
+            what:'Illums Bolighus (Amagertorv 10): 4 pisos diseño danés. HAY House (Østergade 61): flagship completo. Henrik Vibskov: ropa + objetos. WALK-IN.',
+            fact:'HAY fundada 2002 — en 20 años la marca de diseño danés más influyente del mundo.',
+            ig:'https://www.instagram.com/illumsbolighus/', igH:'@illumsbolighus', maps:'https://maps.google.com/?q=Illums+Bolighus+Copenhagen+Amagertorv' },
+          { type:'spot', name:'🏛️ Black Diamond (opcional)', barrio:'Slotsholmen · waterfront', photo:'black_diamond',
+            what:'Gratis. Fachada de granito negro frente al canal — uno de los edificios más bonitos de CPH contemporáneo. Atrio interior + vista al agua.',
+            fact:'Black Diamond (1999) de Schmidt Hammer Lassen. Fachada refleja el cielo y el canal — cambia con la hora. WALK-IN gratis.',
+            ig:'https://www.instagram.com/detkongeligenbibliotek/', igH:'@detkongeligenbibliotek', maps:'https://maps.google.com/?q=Black+Diamond+Copenhagen' },
+          { type:'cena', name:'🍽️ Cena — BOBE (A) · Silberbauers (B) · Delphine (C)', barrio:'Indre By / Nørrebro', photo:'barr',
+            what:'BOBE: atmósfera, sin pretensiones. RESERVAR bobe.dk. // Silberbauers (Nørrebro, 4.7⭐): bistró en antigua farmacia s.XIX. Walk-in primero. // Delphine: mediterráneo.',
+            fact:'Silberbauers: estantes originales de madera de la farmacia como decor. Uno de los bistros más bonitos visualmente de CPH.',
+            ig:'https://www.instagram.com/bobe_cph/', igH:'@bobe_cph', maps:'https://maps.google.com/?q=BOBE+Copenhagen' },
+        ]
+      },
+      { id:'cphd11', num:'Día 11', date:'Miércoles 3 Jun', title:'Louisiana Museum', subtitle:'Tren a Humlebæk · Sculpture Garden · Barr', zone:'Frederiksberg · Humlebæk (45 min) · Christianshavn',
+        confirmed:[],
+        resv:['Louisiana Museum — louisiana.dk ⚠️ Entrada online con anticipación','Barr (cena) — restaurantbarr.com ⚠️ Pedir schnitzel'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Hart Bageri (A) / La Cabra (B)', barrio:'Frederiksberg / Indre By', photo:'hart',
+            what:'Hart: la bakery más famosa de CPH, ambiente local, café excelente. Llegar temprano. // La Cabra: mejor café de especialidad según locales. WALK-IN ambas.',
+            fact:'Hart fundada por Richard Hart, ex-Noma 8 años. Cola la vuelta a la manzana el día que abrió.',
+            ig:'https://www.instagram.com/hartbageri/', igH:'@hartbageri', maps:'https://maps.google.com/?q=Hart+Bageri+Copenhagen+Gl+Kongevej' },
+          { type:'museo', name:'🎨 Louisiana Museum of Modern Art ⭐', barrio:'Humlebæk · Gl Strandvej 13', photo:'louisiana',
+            what:'Tren Copenhagen Central→Humlebæk: ~45 min. Salir ~9:45am. 10 min caminando por bosque de hayas al museo. Dedicar 3–4h. Sculpture Garden: IMPERDIBLE. Almuerzo en el restaurante del museo ~13:30.',
+            fact:'Uno de los 10 mejores museos de arte del mundo. Diseñado 1958 con cada sala con vista al jardín o al mar. ENTRADA ONLINE.',
+            ig:'https://www.instagram.com/louisiana_museum/', igH:'@louisiana_museum', maps:'https://maps.google.com/?q=Louisiana+Museum+Humlebæk', bookUrl:'https://www.louisiana.dk/en' },
+          { type:'cena', name:'🍽️ Cena — Barr ⭐', barrio:'Christianshavn · Strandgade 93', photo:'barr',
+            what:'RESERVAR restaurantbarr.com. Pedir el schnitzel. Cocina nórdica-alemana sin ego.',
+            fact:'Barr ocupa el antiguo almacén donde Noma abrió en 2003. Mismo edificio histórico de Christianshavn sobre el canal. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/restaurantbarr/', igH:'@restaurantbarr', maps:'https://maps.google.com/?q=Barr+Copenhagen+Strandgade+93' },
+        ]
+      },
+      { id:'cphd12', num:'Día 12', date:'Jueves 4 Jun', title:'Bici · Grundtvigs · Nørrebro', subtitle:'Grundtvigs Kirke · Vintage · Jægersborggade', zone:'Bispebjerg · Nørrebro · Jægersborggade · Østerbro',
+        confirmed:[],
+        resv:['Donkey Republic app — descargar antes del viaje','Saji (cena B) — reservar'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Juno / Amator / Atelier September', barrio:'Frederiksberg / Indre By', photo:'juno',
+            what:'Juno si no fueron. Amator (4.8⭐ brunch danés, rec. Noah). Atelier September (café minimalista icónico). WALK-IN todas.',
+            fact:'Amator en danés antiguo significa "el que ama lo que hace".',
+            ig:'https://www.instagram.com/junothebakery/', igH:'@junothebakery', maps:'https://maps.google.com/?q=Juno+Bakery+Copenhagen' },
+          { type:'arquitectura', name:'⛪ Grundtvigs Kirke — La de Shrek', barrio:'Bispebjerg · På Bjerget 14B', photo:'grundtvigs',
+            what:'Entrada gratis. 45 min. Interior: ladrillo amarillo, proporciones gigantes, luz natural, silencio total. T·Journeys: "muy emocional espacialmente".',
+            fact:'40 años en construirse (1913–1940). 6 millones de ladrillos amarillos. Gótico expresionista + minimalismo danés — único en el mundo. WALK-IN gratis.',
+            ig:'https://www.instagram.com/grundtvigskirke/', igH:'@grundtvigskirke', maps:'https://maps.google.com/?q=Grundtvigs+Kirke+Copenhagen' },
+          { type:'tienda', name:'🛍️ Jægersborggade · OSV · Times Up · Magnolias', barrio:'Nørrebro · Jægersborggade', photo:'nine_streets',
+            what:'La calle más especial de Nørrebro. OSV Vintage + Times Up + Magnolias (mejores vintage de CPH). Frama Studio Store + Apotek 57 (Fredericiagade 57). WALK-IN.',
+            fact:'Jægersborggade fue hace 15 años una de las calles más conflictivas de CPH. Referencia de regeneración urbana europea.',
+            ig:'https://www.instagram.com/jaegersborggade/', igH:'@jaegersborggade', maps:'https://maps.google.com/?q=Jægersborggade+Copenhagen' },
+          { type:'spot', name:'🏛️ Assistens Cemetery + Superkilen', barrio:'Nørrebro', photo:'superkilen',
+            what:'Assistens: gratis, 45 min — Kierkegaard y Andersen enterrados aquí. Superkilen: gratis, 45 min, objetos de 60 países. WALK-IN.',
+            fact:'Superkilen diseñado por BIG (Bjarke Ingels). Objetos traídos por los propios residentes del barrio. WALK-IN.',
+            ig:'https://www.instagram.com/visitcopenhagen/', igH:'@visitcopenhagen', maps:'https://maps.google.com/?q=Superkilen+Copenhagen' },
+          { type:'cena', name:'🍽️ Cena — Fabro (A) · Saji (B) · Pico Pizza (C)', barrio:'Indre By / Nørrebro', photo:'toscanini',
+            what:'Fabro (Borgergade 134): italiano relaxed, walk-in. // Saji: indonesio 4.8⭐, reservar. // Pico Pizza Nørrebro: 4.5⭐ 1,100 reseñas, walk-in.',
+            fact:'Fabro: pasta + aceite + producto — sin trucos. Pico Pizza: masa fermenta 48h. WALK-IN Fabro y Pico · RESERVAR Saji.',
+            ig:'https://www.instagram.com/fabrocph/', igH:'@fabrocph', maps:'https://maps.google.com/?q=Fabro+Copenhagen+Borgergade' },
+        ]
+      },
+      { id:'cphd13', num:'Día 13', date:'Viernes 5 Jun', title:'Waterfront · La Banchina · Go Boat · Fiskebar', subtitle:'Canales · Ostras · Lancha · Mariscos', zone:'Lagos CPH · Kastellet · Christianshavn · Islands Brygge · Vesterbro',
+        confirmed:[],
+        resv:['Go Boat — goboat.dk ⚠️ RESERVAR · Temporada alta junio','Fiskebar (cena) — fiskebaren.dk ⚠️ Mejillones + rollitos langostino (rec. Ana Céspedes)'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Café 22 / April Coffee / Auren\'s', barrio:'Lagos CPH / Indre By', photo:'juno',
+            what:'Café 22: junto a los lagos, terraza (T·Journeys). April Coffee: café especialidad + showroom diseño (rec. Noah). Auren\'s Deli: deli danés rápido. WALK-IN todas.',
+            fact:'Los lagos de CPH se construyeron en el s.XVII como defensa de la ciudad.',
+            ig:'https://www.instagram.com/cafe22cph/', igH:'@cafe22cph', maps:'https://maps.google.com/?q=Café+22+Copenhagen' },
+          { type:'spot', name:'🚲 Bici · Kastellet · Circle Bridge · Opera House', barrio:'Østerbro · Christianshavn', photo:'kastellet',
+            what:'Donkey Republic. Lagos → waterfront → Kastellet (fortaleza histórica, gratis, 30 min). Opera House waterfront. Circle Bridge de Olafur Eliasson.',
+            fact:'Kastellet de 1626, sigue siendo del ejército danés. Circle Bridge 2015: 5 círculos, homenaje a los mástiles de los barcos. WALK-IN gratis.',
+            ig:'https://www.instagram.com/visitcopenhagen/', igH:'@visitcopenhagen', maps:'https://maps.google.com/?q=Kastellet+Copenhagen' },
+          { type:'pitstop', name:'🥂 La Banchina ⭐ — Ostras + vino + muelle', barrio:'Christianshavn · muelle', photo:'banchina',
+            what:'SIN RESERVA. Ostras + vino blanco sentadas en el muelle. Llevar TRAJE DE BAÑO — sauna flotante y nadar. Rec. Ana Céspedes.',
+            fact:'Empezó como quiosco de ostras. La combinación sauna+natación+ostras+vino se convirtió en plan favorito de la ciudad. WALK-IN siempre.',
+            ig:'https://www.instagram.com/labanchina/', igH:'@labanchina', maps:'https://maps.google.com/?q=La+Banchina+Copenhagen' },
+          { type:'barco', name:'⛵ Go Boat — Lancha canales', barrio:'Islands Brygge', photo:'goboat',
+            what:'RESERVAR goboat.dk. Lancha eléctrica sin licencia, máx 8 personas. 1–2 horas. Llevar comida y vino. Regresar al hotel después para arreglarse.',
+            fact:'Lanchas eléctricas — única forma de navegar los canales interiores en silencio. RESERVA PRIMORDIAL en junio.',
+            ig:'https://www.instagram.com/goboatdk/', igH:'@goboatdk', maps:'https://maps.google.com/?q=Go+Boat+Copenhagen+Islands+Brygge', bookUrl:'https://goboat.dk/en/' },
+          { type:'cena', name:'🍽️ Cena — Fiskebar ⭐ MUST', barrio:'Vesterbro · Meatpacking District', photo:'fiskebar',
+            what:'RESERVAR fiskebaren.dk. Mejillones + rollitos de langostino con espárragos + callo de hacha — rec. Ana Céspedes. El schnitzel de fish & chips equis.',
+            fact:'En el antiguo matadero del s.XX — Kødbyen. Edificios de ladrillo blanco y calles adoquinadas únicos en CPH. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/fiskebaren/', igH:'@fiskebaren', maps:'https://maps.google.com/?q=Fiskebaren+Copenhagen+Meatpacking' },
+        ]
+      },
+      { id:'cphd14', num:'Día 14', date:'Sábado 6 Jun', title:'Última mañana CPH · Vuelo → AMS', subtitle:'KL1270 11:45 → Tivoli Doelen · Balthazar\'s 20:30', zone:'Indre By · CPH T2 · Schiphol · Ámsterdam',
+        confirmed:['KL1270 CPH→AMS · Sale 11:45 T2 · Llega AMS 13:10 · Asientos 06D+06E · Res. CWXK7R','BALTHAZAR\'S KEUKEN · 6 Jun 20:30 · 2 personas · €50 prepago · Cancelar 8h antes'],
+        resv:['Llegar al aeropuerto CPH a las 9:30am · Checkout The Square antes · Metro M2 15 min'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno ligero — Juno / Alle Tiders / Auren\'s', barrio:'Frederiksberg / Indre By', photo:'juno',
+            what:'Juno si no fueron esta semana — última oportunidad. Alle Tiders (rec. Noah, danés relaxed). Auren\'s Deli (cerca del hotel). Salir 9:00am máximo.',
+            fact:'Siempre hay un último café que se recuerda más que todos. WALK-IN.',
+            ig:'https://www.instagram.com/junothebakery/', igH:'@junothebakery', maps:'https://maps.google.com/?q=Juno+Bakery+Copenhagen' },
+          { type:'vuelo', name:'✈️ KL1270 CPH → AMS ✅', barrio:'CPH T2 → Schiphol', photo:'cph_generic',
+            what:'Sale 11:45 · Llega AMS 13:10 · Asientos 06D + 06E. Metro M2 desde Kongens Nytorv → aeropuerto: 15 min / ~36 DKK. Tren Schiphol→Centraal 17 min → Tivoli Doelen 10 min caminando.', confirmed:true,
+            fact:'CONFIRMADO · Res. CWXK7R · KLM fundada 1919 — aerolínea más antigua del mundo operando bajo su nombre original.',
+            ig:'https://www.instagram.com/klm/', igH:'@klm', maps:'https://maps.google.com/?q=Copenhagen+Airport+T2' },
+          { type:'hotel', name:'🏨 Tivoli Doelen — Check-in AMS 2', barrio:'Grachtengordel / Amstel · Nieuwe Doelenstraat 24', photo:'golden_bend',
+            what:'Check-in desde 15:00. Conf. 5460SF005894. Pedir habitación vista Amstel. Cancelación hasta 18:00 de hoy.',
+            fact:'CONFIRMADO · €1,376 aprox. 3 noches. Abierto en 1817. Frente al Muziektheater — ópera de Ámsterdam.', confirmed:true,
+            ig:'https://www.instagram.com/tivolidoelen/', igH:'@tivolidoelen', maps:'https://maps.google.com/?q=Tivoli+Doelen+Amsterdam+Nieuwe+Doelenstraat' },
+          { type:'cena', name:'🍽️ Cena — BALTHAZAR\'S KEUKEN ✅ 20:30', barrio:'Jordaan · Elandsgracht 108', photo:'balthazars',
+            what:'CONFIRMADA. Sin menú — comes lo que llega. 5 entrantes + fish o meat. ~€32–38pp extra. Llegar puntual. Regresar caminando por el Jordaan.', confirmed:true,
+            fact:'1995 en antiguo taller de herrero. Solo 30 cubiertos. Goop lo llamó uno de sus favoritos en el mundo. CONFIRMADA — no cancelar.',
+            ig:'https://www.instagram.com/balthazarskeuken/', igH:'@balthazarskeuken', maps:'https://maps.google.com/?q=Balthazar+Keuken+Amsterdam+Elandsgracht' },
+        ]
+      },
+    ]
+  },
+
+  ams2: {
+    label:'🇳🇱 Ámsterdam 2',
+    days:[
+      { id:'ams2d15', num:'Día 15', date:'Domingo 7 Jun', title:'Rotterdam o Den Haag · Moeders', subtitle:'Día de tren · Arquitectura o arte', zone:'Tivoli Doelen · Rotterdam o Den Haag · Jordaan',
+        confirmed:[],
+        resv:['TREN — comprar en ns.nl la noche anterior','Moeders (cena) — moeders.com · LLEVAR FOTO DE TU MAMÁ','Depot Boijmans (Rotterdam) — depotboijmans.nl ⚠️ Entrada con hora · Abre dom','Mauritshuis (Den Haag) — mauritshuis.nl · Cuadro Vermeer hasta agosto 2026'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Eggs Benaddicted o café hotel', barrio:'Grachtengordel · Prinsengracht 474', photo:'eggs_ben',
+            what:'Eggs Benaddicted si quieren salir. Salir temprano — día de tren.',
+            fact:'WALK-IN en Eggs Benaddicted.',
+            ig:'https://www.instagram.com/eggsbenaddicted/', igH:'@eggsbenaddicted', maps:'https://maps.google.com/?q=Eggs+Benaddicted+Amsterdam' },
+          { type:'tren', name:'🚆 OPCIÓN A — Rotterdam', barrio:'Intercity Direct ~40 min ~€17', photo:'amsterdam_canals',
+            what:'Amsterdam Centraal→Rotterdam. ~40 min. Cada 15 min. Depot Boijmans (reservar), Markthal almuerzo, Cube Houses. Regreso ~19:30.',
+            fact:'Rotterdam destruida mayo 1940. La reconstrucción: experimento arquitectónico de 70 años. Mayor concentración de arquitectura contemporánea de Europa.',
+            ig:'https://www.instagram.com/rotterdam/', igH:'@rotterdam', maps:'https://maps.google.com/?q=Amsterdam+Centraal+Station' },
+          { type:'tren', name:'🚆 OPCIÓN B — Den Haag', barrio:'Intercity ~50 min ~€15', photo:'amsterdam_canals',
+            what:'Amsterdam Centraal→Den Haag. ~50 min. 76 trenes/día. Mauritshuis, Binnenhof exterior + Hofvijver, Scheveningen (tram 1 o 11, 15 min).',
+            fact:'Mauritshuis: "Chica con Arete de Perla" de Vermeer hasta agosto 2026. Después cierra por renovación y el cuadro va a Japón.',
+            ig:'https://www.instagram.com/denhaag/', igH:'@denhaag', maps:'https://maps.google.com/?q=Amsterdam+Centraal+Station' },
+          { type:'pitstop', name:'🍷 PITSTOP REGRESO — Café Cenc', barrio:'Grachtengordel · Vijzelgracht 5', photo:'barparry',
+            what:'Al regresar: vino / botana. Abre dom ✅ desde 12h. Walk-in. Misma familia que Balthazar\'s. WALK-IN.',
+            fact:'Mismo equipo que Balthazar\'s Keuken y Bar Parry.',
+            ig:'https://www.instagram.com/cafecenc/', igH:'@cafecenc', maps:'https://maps.google.com/?q=Café+Cenc+Amsterdam+Vijzelgracht' },
+          { type:'cena', name:'🍽️ Cena — Moeders ⭐', barrio:'Jordaan · Rozengracht 251', photo:'moeders',
+            what:'RESERVAR moeders.com. Stamppot o costillas. Menú 3 platos precio fijo. LLEVAR FOTO DE TU MAMÁ.',
+            fact:'Abierto 1990. Cada pared cubierta de fotos de madres de todo el mundo. La vajilla desparejada fue traída por los invitados la noche de inauguración.',
+            ig:'https://www.instagram.com/restaurantmoeders/', igH:'@restaurantmoeders', maps:'https://maps.google.com/?q=Moeders+Amsterdam+Rozengracht+251' },
+        ]
+      },
+      { id:'ams2d16', num:'Día 16', date:'Lunes 8 Jun', title:'Rijksmuseum · Oud-Zuid · Rijsel', subtitle:'Arte · Parque · Barrio · Cena Amsterdam Oost', zone:'Jordaan · Museumkwartier · Oud-Zuid · Vondelpark · Oost',
+        confirmed:[],
+        resv:['Rijksmuseum — rijksmuseum.nl · Entrada online · Abre lun ✅','Rijsel (cena) — rijsel.com ⚠️ Depósito €35pp · Abre Lun–Vie 18h · Tram 1 desde Tivoli'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Leauf', barrio:'Jordaan · Tweede Goudsbloemdwarsstraat 26', photo:'leauf',
+            what:'Leauf de Boeuf (steak + trufa) o Leauf Japanois. Sin asientos — comer en el canal. Abre lun ✅. WALK-IN temprano.',
+            fact:'4.9 Google. Chef Michelin haciendo sándwiches. Pan fermentado 24h. Menú mensual.',
+            ig:'https://www.instagram.com/leaufamsterdam/', igH:'@leaufamsterdam', maps:'https://maps.google.com/?q=Leauf+Amsterdam+Jordaan' },
+          { type:'museo', name:'🎨 Rijksmuseum', barrio:'Museumkwartier · Museumstraat 1', photo:'rijksmuseum',
+            what:'ENTRADA ONLINE rijksmuseum.nl. Sin tour guiado — explorar a su ritmo. La "Lechera" de Vermeer y "La Ronda de Noche" de Rembrandt. 2–3 horas.',
+            fact:'"La Ronda de Noche" fue recortada en 1715 para caber por una puerta. Sigue midiendo 3.79 x 4.53 metros. ENTRADA ONLINE.',
+            ig:'https://www.instagram.com/rijksmuseum/', igH:'@rijksmuseum', maps:'https://maps.google.com/?q=Rijksmuseum+Amsterdam', bookUrl:'https://www.rijksmuseum.nl/en/visit' },
+          { type:'paseo', name:'🚶 Oud-Zuid + Vondelpark', barrio:'Oud-Zuid / Vondelpark', photo:'vondelpark',
+            what:'Oud-Zuid: calles residenciales con Arquitectura Escuela de Ámsterdam. Vondelpark: terraza Groot Melkhuis o césped. Regresar al hotel después.',
+            fact:'Escuela de Ámsterdam (1910–1930): único en el mundo. Vondelpark: 10 millones de visitantes/año. WALK-IN.',
+            ig:'https://www.instagram.com/vondelpark/', igH:'@vondelpark', maps:'https://maps.google.com/?q=Vondelpark+Amsterdam' },
+          { type:'pitstop', name:'🍷 PITSTOP — Café de Tuin', barrio:'Jordaan · Tweede Tuindwarsstraat 13', photo:'cafedetuin',
+            what:'Cerveza de barril o jenever. Terraza del Jordaan. Clientela completamente local. Abre lun ✅ desde 10h. WALK-IN.',
+            fact:'Uno de los cafés marrones más auténticos del Jordaan. El barman sabe el pedido de cada regular. WALK-IN.',
+            ig:'https://www.instagram.com/cafedetuin/', igH:'@cafedetuin', maps:'https://maps.google.com/?q=Café+de+Tuin+Amsterdam+Tweede+Tuindwarsstraat' },
+          { type:'cena', name:'🍽️ Cena — Rijsel ⭐', barrio:'Amsterdam Oost · Marcusstraat 52B', photo:'rijsel',
+            what:'RESERVAR rijsel.com. Depósito €35pp. Terrina o croquetas + pollo de campo asado o turbot. ~€35pp. Abre lun ✅ 18h. Tram 1 desde Tivoli (10 min).',
+            fact:'Michelin Bib Gourmand. Chef Iwan en cocina abierta. El más querido de Amsterdam Oost desde hace 10 años. RESERVA PRIMORDIAL.',
+            ig:'https://www.instagram.com/caferijsel/', igH:'@caferijsel', maps:'https://maps.google.com/?q=Rijsel+Amsterdam+Marcusstraat' },
+        ]
+      },
+      { id:'ams2d17', num:'Día 17', date:'Martes 9 Jun', title:'Stedelijk · Molino IJ · Pazzi · Vuelo', subtitle:'Último día · Cena final · AM0026 22:00 a CDMX', zone:'Jordaan · Museumkwartier · Amsterdam Oost · West · Schiphol',
+        confirmed:['Vuelo AM0026 AMS→CDMX · Sale 9 Jun 22:00 Business Boeing 787-9 · Res. YBKFBH'],
+        resv:['Pazzi — SIN RESERVAS · Walk-in · Llegar ANTES de las 18:30','Tren Centraal→Schiphol 17 min · Salir del hotel ~19:30'],
+        stops:[
+          { type:'desayuno', name:'☕ Desayuno — Winkel 43', barrio:'Jordaan · Noordermarkt 43', photo:'winkel43',
+            what:'Apple pie caliente con crema OBLIGATORIA + koffie verkeerd. Abre mar ✅. Llegar antes de las 9am. Sentarse afuera en el Noordermarkt.',
+            fact:'La mejor tarta de manzana de Ámsterdam según 20 años de locales. WALK-IN temprano.',
+            ig:'https://www.instagram.com/winkel43amsterdam/', igH:'@winkel43amsterdam', maps:'https://maps.google.com/?q=Winkel+43+Amsterdam+Noordermarkt' },
+          { type:'museo', name:'🏺 Stedelijk Museum', barrio:'Museumkwartier · Museumplein 10', photo:'stedelijk',
+            what:'Mondrian / Kandinsky / De Stijl + colección de diseño en piso inferior. Entrada en stedelijk.nl. Abre mar ✅.',
+            fact:'Mayor colección de Mondrian del mundo. La extensión "bañera" (2012) dividió a los amsterdammers. ENTRADA ONLINE.',
+            ig:'https://www.instagram.com/stedelijkmuseum/', igH:'@stedelijkmuseum', maps:'https://maps.google.com/?q=Stedelijk+Museum+Amsterdam', bookUrl:'https://www.stedelijk.nl/en/visit' },
+          { type:'paseo', name:'🛍️ Prinsengracht + Westerstraat', barrio:'Jordaan Este', photo:'jordaan',
+            what:'Westerstraat hacia el este: tiendas vintage, diseño, galerías pequeñas. Pausa en terraza frente al canal. Últimas compras. Regresar al hotel.',
+            fact:'El Jordaan era barrio obrero en el s.XVII. Hoy el más cotizado de Ámsterdam.',
+            ig:'https://www.instagram.com/iamsterdam/', igH:'@iamsterdam', maps:'https://maps.google.com/?q=Westerstraat+Amsterdam+Jordaan' },
+          { type:'pitstop', name:'🍺 PITSTOP — Brouwerij IJ (Molino)', barrio:'Amsterdam Oost · Funenkade 7', photo:'mokumboot',
+            what:'Zatte (tripel) o Columbus IPA. Terraza exterior. Verificar horario en IG (norm. 12–20h). El molino funciona. WALK-IN.',
+            fact:'Cervecería artesanal en molino de madera funcional de 1814 — la combinación más holandesa posible.',
+            ig:'https://www.instagram.com/brouwerijhetij/', igH:'@brouwerijhetij', maps:'https://maps.google.com/?q=Brouwerij+IJ+Amsterdam+Funenkade' },
+          { type:'cena', name:'🍽️ Cena final — Pazzi ⭐', barrio:'Amsterdam West · Jan Evertsenstraat 126', photo:'pazzi',
+            what:'WALK-IN. Llegar ANTES de las 18:30. Burrata primero. Pizza: funghi trifolati o nduja. Comer a las 18:30 — salir al aeropuerto ~19:30.',
+            fact:'Masa 48h. San Marzano de Campania. Sin delivery. Sin reservas. El secreto de barrio de Amsterdam West. WALK-IN OBLIGATORIO.',
+            ig:'https://www.instagram.com/pazzipizzaams/', igH:'@pazzipizzaams', maps:'https://maps.google.com/?q=Pazzi+Pizza+Amsterdam+Jan+Evertsenstraat' },
+          { type:'vuelo', name:'✈️ AM0026 AMS → CDMX ✅', barrio:'Schiphol → CDMX T2', photo:'amsterdam_canals',
+            what:'Salir del hotel ~19:30. Tren Centraal→Schiphol 17 min. Vuelo sale 22:00. Llegar aeropuerto 20:15 mínimo. Llega CDMX T2 Mié 10 Jun 01:55.', confirmed:true,
+            fact:'CONFIRMADO · Business class Boeing 787-9 · Res. YBKFBH · Bienvenidas a casa. 3 países, 4 ciudades, 1 boda, 17 días perfectos.',
+            ig:'https://www.instagram.com/aeromexico/', igH:'@aeromexico', maps:'https://maps.google.com/?q=Amsterdam+Airport+Schiphol' },
+        ]
+      },
+    ]
+  },
+
+  recs: { label:'📋 Recomendaciones', days:[] }
+};
+
+const RECS_DATA = [
+  { dest:'🇳🇱 Ámsterdam', cats:[
+    { title:'☕ Cafés y desayunos alternos', items:[
+      { name:'Café Papeneiland', info:'Jordaan · Prinsengracht 2 · Brown café 1642 · Apple cake rival de Winkel 43', ig:'https://www.instagram.com/cafepapeneiland/', maps:'https://maps.google.com/?q=Café+Papeneiland+Amsterdam', photo:'cafedetuin' },
+      { name:'Gartine', info:'Centrum · Taksteeg 7 (callejón oculto) · Slow food · Brunch excepcional · Time Out top pick', ig:'https://www.instagram.com/gartine_ams/', maps:'https://maps.google.com/?q=Gartine+Amsterdam+Taksteeg', photo:'eggs_ben' },
+      { name:'Atelier September', info:'Indre By · Gothersgade · Desayuno minimalista · Café icónico visualmente', ig:'https://www.instagram.com/atelierseptember/', maps:'https://maps.google.com/?q=Atelier+September+Amsterdam', photo:'saintjean' },
+    ]},
+    { title:'🍽️ Restaurantes y comida', items:[
+      { name:'No Nonsense Restobar', info:'Centrum · Geldersekade 5 · Bistró honesto · 5 min de Centraal · Walk-in', ig:'https://www.instagram.com/restobar.nononsense/', maps:'https://maps.google.com/?q=No+Nonsense+Restobar+Amsterdam', photo:'toscanini' },
+      { name:'Caldi e Freddi', info:'Centrum · Spuistraat 102 · Panino italiano €5 · Walk-in · Rápido y delicioso', ig:'https://www.instagram.com/caldiefreddi/', maps:'https://maps.google.com/?q=Caldi+e+Freddi+Spuistraat+Amsterdam', photo:'leauf' },
+      { name:'La Dilettante', info:'De Pijp · Ferdinand Bolstraat · Wine bar vinos naturales · Walk-in', ig:'https://www.instagram.com/ladilettante.amsterdam/', maps:'https://maps.google.com/?q=La+Dilettante+Amsterdam+Ferdinand+Bolstraat', photo:'barparry' },
+      { name:'Restaurant Blauw', info:'Oud-Zuid · Amstelveenseweg 158 · Rijsttafel indonesio (rito colonial holandés) · Reservar', ig:'https://www.instagram.com/restaurantblauw_/', maps:'https://maps.google.com/?q=Restaurant+Blauw+Amsterdam', photo:'menorca_food' },
+      { name:'De Kas', info:'Amsterdam Oost · Kamerlingh Onneslaan 3 · Farm-to-table en invernadero de 1926 · Michelin Green Star · Reservar semanas antes', ig:'https://www.instagram.com/restaurantdekas/', maps:'https://maps.google.com/?q=Restaurant+De+Kas+Amsterdam', photo:'vondelpark' },
+      { name:'Daalder', info:'Amsterdam West · Postjesweg 1 · Bib Gourmand · Ambiente Jordaan relajado · Reservar', ig:'https://www.instagram.com/rest_daalder/', maps:'https://maps.google.com/?q=Daalder+Amsterdam+Postjesweg', photo:'rijsel' },
+    ]},
+    { title:'🏛️ Museos y galerías', items:[
+      { name:'FOAM Photography Museum', info:'Grachtengordel · Keizersgracht 609 · Fotografía de clase mundial', ig:'https://www.instagram.com/foamgram/', maps:'https://maps.google.com/?q=FOAM+Photography+Museum+Amsterdam', photo:'rijksmuseum' },
+      { name:'EYE Film Museum', info:'Amsterdam Noord · Ferry gratis desde Centraal (3 min) · Arquitectura deconstructivista + películas', ig:'https://www.instagram.com/eyefilmmuseum/', maps:'https://maps.google.com/?q=EYE+Film+Museum+Amsterdam', photo:'black_diamond' },
+      { name:'Moco Museum', info:'Museumkwartier · Museumplein 1 · Banksy + arte contemporáneo · Reservar', ig:'https://www.instagram.com/mocomuseum/', maps:'https://maps.google.com/?q=Moco+Museum+Amsterdam', photo:'stedelijk' },
+    ]},
+    { title:'🚶 Barrios, mercados y spots', items:[
+      { name:'Red Light District (De Wallen)', info:'Centrum · Paseo nocturno seguro · Arquitectura medieval + canales · Solo caminar', ig:'https://www.instagram.com/iamsterdam/', maps:'https://maps.google.com/?q=Red+Light+District+Amsterdam', photo:'red_light' },
+      { name:'Albert Cuyp Market', info:'De Pijp · Lun–Sáb · Stroopwafel caliente + arenque · El mercado más grande de los Países Bajos', ig:'https://www.instagram.com/albertcuypmarkt/', maps:'https://maps.google.com/?q=Albert+Cuyp+Market+Amsterdam', photo:'bloemenmarkt' },
+      { name:'Waterlooplein Flea Market', info:'Centrum · Lun–Sáb · Antigüedades y vintage', ig:'https://www.instagram.com/waterloopleinmarkt/', maps:'https://maps.google.com/?q=Waterlooplein+Flea+Market+Amsterdam', photo:'nine_streets' },
+      { name:'Hofje van Brienen', info:'Jordaan · Prinsengracht 89–133 · Patio interior secreto del s.XVIII · Tocar la puerta', ig:'https://www.instagram.com/iamsterdam/', maps:'https://maps.google.com/?q=Hofje+van+Brienen+Amsterdam', photo:'jordaan' },
+      { name:'NDSM Wharf', info:'Amsterdam Noord · Ferry gratis · Arte urbano + mercado vintage 1er fin de semana del mes', ig:'https://www.instagram.com/ndsm/', maps:'https://maps.google.com/?q=NDSM+Amsterdam', photo:'red_light' },
+    ]},
+    { title:'🛍️ Tiendas', items:[
+      { name:'HAY Amsterdam', info:'Jordaan · Spuistraat 49 · Flagship diseño danés en Ámsterdam', ig:'https://www.instagram.com/hay_design/', maps:'https://maps.google.com/?q=HAY+Amsterdam+Spuistraat', photo:'nine_streets' },
+      { name:'Restored Harts', info:'De 9 Straatjes · Hartenstraat 15 · Moda local de calidad', ig:'https://www.instagram.com/restoredharts/', maps:'https://maps.google.com/?q=Restored+Harts+Amsterdam+Hartenstraat', photo:'nine_streets' },
+      { name:'GRIMM Gallery', info:'Amsterdam Centrum · Galería de arte contemporáneo', ig:'https://www.instagram.com/grimmgallery/', maps:'https://maps.google.com/?q=GRIMM+Gallery+Amsterdam', photo:'rijksmuseum' },
+    ]},
+  ]},
+
+  { dest:'🏝 Menorca', cats:[
+    { title:'🏖️ Calas alternativas', items:[
+      { name:'Son Bou', info:'Sur · La playa más larga de Menorca · Playa pública', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Son+Bou+Menorca', photo:'macarella' },
+      { name:'Cales Coves', info:'Sur · Antigua necrópolis prehistórica · Cuevas funerarias en el acantilado · Única en el mundo', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Cales+Coves+Menorca', photo:'macarelleta' },
+      { name:'Es Caló Blanc', info:'Sur · Pequeñísima · Arena blanca pura · Ir muy temprano', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Es+Caló+Blanc+Menorca', photo:'cala_mitjana' },
+      { name:'Algaiarens', info:'Norte · Amplia y remota · Dunas + pradera de posidonia', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Algaiarens+Menorca', photo:'pregonda' },
+      { name:'Caleta de s\'Elisabet', info:'Norte · Esnórquel impresionante · Ir muy temprano · Es enana', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Caleta+Elisabet+Menorca', photo:'pregonda' },
+    ]},
+    { title:'🍽️ Restaurantes y bares alternos', items:[
+      { name:'Cachito', info:'Mahón · Casual · Favorito local', ig:'https://www.instagram.com/cachitomahon/', maps:'https://maps.google.com/?q=Cachito+Mahon+Menorca', photo:'menorca_food' },
+      { name:'El Bahía', info:'Es Castells · Humilde pero increíble · Ir con hambre · Mariscos del día', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=El+Bahia+Es+Castells+Menorca', photo:'seafood' },
+      { name:'Nou Siroco', info:'Es Castells · Must: tartar de gamba roja + calamares menorquines a la romana', ig:'https://www.instagram.com/nousiroco/', maps:'https://maps.google.com/?q=Nou+Siroco+Es+Castells+Menorca', photo:'seafood' },
+      { name:'Cap Roig', info:'Mesquida · Vistas increíbles · Pedir el "cap roig" (cabracho)', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Cap+Roig+Mesquida+Menorca', photo:'faro_cavalleria' },
+      { name:'Bodegas Binifadet', info:'Sant Lluis · Vino menorquín en bodega propia · Puesta de sol + paisaje', ig:'https://www.instagram.com/bodegasbinifadet/', maps:'https://maps.google.com/?q=Bodegas+Binifadet+Menorca', photo:'santa_ponsa' },
+      { name:'Bar Es Cau — Habaneras', info:'Cala Corb · Habaneras menorquinas en vivo por la noche · Experiencia única', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Bar+Es+Cau+Cala+Corb+Menorca', photo:'puerto_mahon' },
+      { name:'Can Vermut', info:'Mahón · Vermut + tapas + picoteo rico', ig:'https://www.instagram.com/canvermut/', maps:'https://maps.google.com/?q=Can+Vermut+Mahon+Menorca', photo:'barparry' },
+    ]},
+    { title:'🚶 Spots y actividades', items:[
+      { name:'Camí de Cavalls', info:'Sendero perimetral de toda la isla · Tramos de 1–2h entre calas · Paisajes extraordinarios', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Cami+de+Cavalls+Menorca', photo:'faro_cavalleria' },
+      { name:'Lithica', info:'Ciutadella · Antigua pedrera de marés · Jardín escultórico en cantera prehistórica', ig:'https://www.instagram.com/lithica_menorca/', maps:'https://maps.google.com/?q=Lithica+Menorca+Ciutadella', photo:'ciudadela' },
+      { name:'Binibeca Vell', info:'Sur · Antiguo pueblo de pescadores blanco · Muy fotogénico · Callejuelas laberínticas', ig:'https://www.instagram.com/ilovemenorca/', maps:'https://maps.google.com/?q=Binibeca+Vell+Menorca', photo:'ciudadela' },
+    ]},
+    { title:'🛍️ Tiendas', items:[
+      { name:'Papillon by Mónica Colomar', info:'Ciutadella · Objetos de casa · Estilo menorquín auténtico', ig:'https://www.instagram.com/papillonmonicacolomar/', maps:'https://maps.google.com/?q=Papillon+Monica+Colomar+Ciutadella', photo:'ciudadela' },
+      { name:'Nagore (menorquinas)', info:'Ciutadella · La sandalia más icónica de la isla', ig:'https://www.instagram.com/nagoremenorca/', maps:'https://maps.google.com/?q=Nagore+Ciutadella+Menorca', photo:'ciudadela' },
+    ]},
+  ]},
+
+  { dest:'🇩🇰 Copenhague', cats:[
+    { title:'🍽️ Comida casual walk-in', items:[
+      { name:'Slurp Ramen', info:'Indre By / Nørrebro · El mejor ramen fuera de Japón (Ana Céspedes) · Walk-in', ig:'https://www.instagram.com/slurpramen/', maps:'https://maps.google.com/?q=Slurp+Ramen+Copenhagen', photo:'barr' },
+      { name:'Gasoline Grill', info:'Indre By · Burger de culto · Walk-in · 4.5⭐ con 6,456 reseñas', ig:'https://www.instagram.com/gasolinegrill/', maps:'https://maps.google.com/?q=Gasoline+Grill+Copenhagen', photo:'toscanini' },
+      { name:'Nordic Hotdog en Reffen', info:'Refshalevej 167 · En el mercado Reffen frente al agua · Hot dog danés gourmet · 4.6⭐ · Walk-in', ig:'https://www.instagram.com/nordichotdog/', maps:'https://maps.google.com/?q=Nordic+Hotdog+Reffen+Copenhagen', photo:'smorrrebrod' },
+      { name:'Reffen Street Food Market', info:'Refshalevej 167 · 60+ puestos frente al agua · Open May–Sep · Walk-in', ig:'https://www.instagram.com/reffen_copenhagenstreetfood/', maps:'https://maps.google.com/?q=Reffen+Copenhagen', photo:'banchina' },
+      { name:'Slagter Lund', info:'Nørrebro · Sandwich pork belly con col · Rec: Ana Céspedes · Walk-in', ig:'https://www.instagram.com/slagter_lund/', maps:'https://maps.google.com/?q=Slagter+Lund+Copenhagen', photo:'leauf' },
+      { name:'Poulette', info:'Nørrebro · Sandwich de pollo frito · Rec: Ana Céspedes · Walk-in', ig:'https://www.instagram.com/poulette.cph/', maps:'https://maps.google.com/?q=Poulette+Copenhagen', photo:'leauf' },
+      { name:'Pompette', info:'Nørrebro · Wine bar casual · Rec: Ana Céspedes · Walk-in', ig:'https://www.instagram.com/pompette.cph/', maps:'https://maps.google.com/?q=Pompette+Copenhagen', photo:'barparry' },
+    ]},
+    { title:'🍽️ Restaurantes con reserva (opciones alternas)', items:[
+      { name:'Saji', info:'Nørrebro · Indonesio 4.8⭐ · Rec: Noah · Reservar', ig:'https://www.instagram.com/saji_cph/', maps:'https://maps.google.com/?q=Saji+Copenhagen', photo:'menorca_food' },
+      { name:'Baka d\'Busk', info:'Nørrebro / Vesterbro · 4.7⭐ · Rec: Noah · Reservar', ig:'https://www.instagram.com/bakad_busk/', maps:'https://maps.google.com/?q=Baka+d+Busk+Copenhagen', photo:'rijsel' },
+      { name:'Høst', info:'Indre By · Escandinavo contemporáneo · Premio diseño Europa 2014 · Reservar', ig:'https://www.instagram.com/hoestcph/', maps:'https://maps.google.com/?q=Høst+Copenhagen', photo:'barr' },
+      { name:'Pluto', info:'Indre By · El puerco y las pastas (Ana Céspedes) · Reservar', ig:'https://www.instagram.com/plutocopenhagen/', maps:'https://maps.google.com/?q=Pluto+Copenhagen', photo:'rijsel' },
+      { name:'Osteria 16', info:'Indre By · Menú sin carta · Todo fresco · Rec: Ana Céspedes · Reservar', ig:'https://www.instagram.com/osteria16cph/', maps:'https://maps.google.com/?q=Osteria+16+Copenhagen', photo:'menorca_food' },
+      { name:'Mæxico Nørrebro', info:'Nørrebro · Mexicano 4.4⭐ · 721 reseñas · Rec: Noah', ig:'https://www.instagram.com/maexiconorrebro/', maps:'https://maps.google.com/?q=Mæxico+Nørrebro+Copenhagen', photo:'peps' },
+      { name:'Restaurant Møntergade', info:'Indre By · Smørrebrød clásico danés · Rec: Ana Céspedes · Reservar', ig:'https://www.instagram.com/restaurantmoentergade/', maps:'https://maps.google.com/?q=Restaurant+Møntergade+Copenhagen', photo:'smorrrebrod' },
+    ]},
+    { title:'🍷 Bares', items:[
+      { name:'Balderdash', info:'Indre By · Bar muy querido · 4.7⭐ · Rec: Noah · Walk-in', ig:'https://www.instagram.com/balderdash_cph/', maps:'https://maps.google.com/?q=Balderdash+Copenhagen', photo:'barparry' },
+      { name:'bird:uptown / bird:downtown', info:'Uptown + Downtown · Bar 4.7⭐ · Rec: Noah · Walk-in', ig:'https://www.instagram.com/birduptown/', maps:'https://maps.google.com/?q=Bird+Uptown+Copenhagen', photo:'barparry' },
+      { name:'Bo-Bi Bar', info:'Indre By · Bar clásico 4.4⭐ · Rec: Noah · Walk-in', ig:'https://www.instagram.com/bobibar/', maps:'https://maps.google.com/?q=Bo-Bi+Bar+Copenhagen', photo:'cafedetuin' },
+    ]},
+    { title:'🏛️ Museos y galerías alternas', items:[
+      { name:'SMK — Statens Museum for Kunst', info:'Østerbro · Museo Nacional Arte · GRATIS los martes · Colección danesa + europea', ig:'https://www.instagram.com/statensmuseum/', maps:'https://maps.google.com/?q=SMK+Copenhagen', photo:'rijksmuseum' },
+      { name:'Ny Carlsberg Glyptotek', info:'Centrum · Arte antiguo + greenhouse cafetería (Shine) · El jardín de invierno es especial', ig:'https://www.instagram.com/glyptoteket/', maps:'https://maps.google.com/?q=Ny+Carlsberg+Glyptotek+Copenhagen', photo:'vondelpark' },
+      { name:'Copenhagen Contemporary', info:'Sydhavn · Arte contemporáneo · James Turrell instalaciones', ig:'https://www.instagram.com/contemporarycopenhagen/', maps:'https://maps.google.com/?q=Copenhagen+Contemporary', photo:'stedelijk' },
+      { name:'Edition Copenhagen', info:'Indre By · Galería de arte contemporáneo · 4.8⭐', ig:'https://www.instagram.com/editioncopenhagen/', maps:'https://maps.google.com/?q=Edition+Copenhagen', photo:'stedelijk' },
+      { name:'The Happiness Museum', info:'Indre By · Museo sobre la felicidad y la cultura danesa del bienestar', ig:'https://www.instagram.com/thehappinessmuseum/', maps:'https://maps.google.com/?q=The+Happiness+Museum+Copenhagen', photo:'vondelpark' },
+    ]},
+    { title:'🚶 Spots, parques y arquitectura', items:[
+      { name:'Cambio de Guardia — Amalienborg', info:'Todos los días a las 12:00 en punto · Vale verlo si se pasa por ahí', ig:'https://www.instagram.com/kongehuset/', maps:'https://maps.google.com/?q=Amalienborg+Palace+Copenhagen', photo:'amalienborg' },
+      { name:'CopenHill (Amager Bakke)', info:'Sydhavn · Planta energética convertida en arquitectura icónica · Rooftop + skyline · BIG Architects', ig:'https://www.instagram.com/copenhill/', maps:'https://maps.google.com/?q=CopenHill+Copenhagen', photo:'black_diamond' },
+      { name:'Meatpacking District (Kødbyen)', info:'Vesterbro · Antiguo matadero del s.XX reconvertido · Bares + restaurantes + galerías · Activo de noche', ig:'https://www.instagram.com/kodbyen/', maps:'https://maps.google.com/?q=Kødbyen+Copenhagen', photo:'fiskebar' },
+      { name:'Frederiksberg Slot + Parque', info:'Frederiksberg · Castillo + jardines · Paseo muy tranquilo', ig:'https://www.instagram.com/visitcopenhagen/', maps:'https://maps.google.com/?q=Frederiksberg+Slot+Copenhagen', photo:'vondelpark' },
+      { name:'Tivoli Gardens (de noche)', info:'Centrum · Parque de atracciones de 1843 · Luces + ambiente · Entrada ~150 DKK', ig:'https://www.instagram.com/tivoligardens/', maps:'https://maps.google.com/?q=Tivoli+Gardens+Copenhagen', photo:'christiansborg' },
+    ]},
+    { title:'🛍️ Tiendas alternas', items:[
+      { name:'Kræss', info:'Indre By · Cerámica artesanal y objetos únicos · 4.9⭐', ig:'https://www.instagram.com/kraess.dk/', maps:'https://maps.google.com/?q=Kræss+Copenhagen', photo:'nine_streets' },
+      { name:'Studio Arhoj', info:'Nørrebro · Cerámicas y diseño nórdico · 4.8⭐', ig:'https://www.instagram.com/studioarhoj/', maps:'https://maps.google.com/?q=Studio+Arhoj+Copenhagen', photo:'nine_streets' },
+      { name:'OSV Vintage', info:'Nørrebro · Mejor vintage de CPH', ig:'https://www.instagram.com/osv_vintage/', maps:'https://maps.google.com/?q=OSV+Vintage+Copenhagen', photo:'nine_streets' },
+      { name:'Times Up Vintage', info:'Nørrebro · Vintage curado de calidad', ig:'https://www.instagram.com/timesupvintage/', maps:'https://maps.google.com/?q=Times+Up+Vintage+Copenhagen', photo:'nine_streets' },
+      { name:'Ganni + Outlet', info:'Indre By + Outlet en Frederiksberg · La marca danesa más conocida internacionalmente', ig:'https://www.instagram.com/ganni/', maps:'https://maps.google.com/?q=Ganni+Copenhagen', photo:'nine_streets' },
+    ]},
+  ]},
+];
+
+// ── RESERVATIONS ───────────────────────────────────────────────────────────
+const RESVS = [
+  { text:'Mokumboot AMS — Self-drive canales (Día 2)', url:'https://mokumboot.nl/en/home/', warn:'Máx 6 personas · €97.50/2h' },
+  { text:'Van Gogh Museum ✅ CONFIRMADO', url:'https://www.vangoghmuseum.nl', warn:'26 Mayo 11:15 · QR en teléfono' },
+  { text:'Toscanini ✅ CONFIRMADO', url:'https://ristorantetoscanini.nl', warn:'26 Mayo 20:30 · ID: ifh1uAEdDw' },
+  { text:'Ca Na Pilar (Menorca Día 6)', url:'https://canapilar.com', warn:'URGENTE · Semanas de anticipación' },
+  { text:'Es Molí de Foc (Menorca Día 6)', url:'tel:+34971153222', warn:'+34 971 15 32 22' },
+  { text:'Café Balear (Menorca Día 5)', url:'https://www.instagram.com/cafebalear/', warn:'Reservar vía Instagram' },
+  { text:'Can Olga (Menorca Día 8)', url:'https://www.instagram.com/ca_nolga/', warn:'Reservar vía Instagram' },
+  { text:'Louisiana Museum CPH (Día 11)', url:'https://www.louisiana.dk/en', warn:'Entrada online ⚠️' },
+  { text:'Barr CPH (Día 11 cena)', url:'https://restaurantbarr.com', warn:'Pedir schnitzel ⚠️' },
+  { text:'Go Boat CPH (Día 13)', url:'https://goboat.dk/en/', warn:'Temporada alta junio ⚠️' },
+  { text:'Fiskebar CPH (Día 13 cena)', url:'https://fiskebaren.dk', warn:'Mejillones + rollitos ⚠️' },
+  { text:'Moeders AMS 2 (Día 15)', url:'https://www.moeders.com', warn:'Llevar foto de tu mamá' },
+  { text:'Rijksmuseum (Día 16)', url:'https://www.rijksmuseum.nl/en/visit', warn:'Entrada online' },
+  { text:'Rijsel (Día 16 cena)', url:'https://rijsel.com/en/reservations', warn:'Depósito €35pp · Lun–Vie' },
+  { text:'Balthazar\'s Keuken ✅ CONFIRMADO', url:'https://balthazarskeuken.nl', warn:'6 Jun 20:30 · €50 prepago' },
+];
+
+// ── BUILD UI ───────────────────────────────────────────────────────────────
+let currentDest = 'ams1';
+let currentDay = null;
+
+function buildReservations() {
+  const saved = JSON.parse(localStorage.getItem('gv_resv') || '{}');
+  document.getElementById('resv-list').innerHTML = RESVS.map((r, i) => `
+    <div class="resv-item">
+      <div class="resv-check ${saved[i] ? 'done' : ''}" onclick="toggleResv(${i})">${saved[i] ? '✓' : ''}</div>
+      <div class="resv-text">
+        ${r.text}
+        <span class="warn"> — ${r.warn}</span>
+        <a class="resv-link" href="${r.url}" target="_blank">🔗 ${r.url.replace('https://','').replace('tel:','')}</a>
+      </div>
+    </div>`).join('');
+}
+
+function toggleResv(i) {
+  const saved = JSON.parse(localStorage.getItem('gv_resv') || '{}');
+  saved[i] = !saved[i];
+  localStorage.setItem('gv_resv', JSON.stringify(saved));
+  buildReservations();
+}
+
+function badgeClass(type) {
+  const m = { desayuno:'type-desayuno', cena:'type-cena', almuerzo:'type-almuerzo', comida:'type-comida',
+    pitstop:'type-pitstop', bar:'type-bar', tour:'type-tour', bici:'type-bici', barco:'type-barco',
+    tienda:'type-tienda', museo:'type-museo', galeria:'type-galeria', paseo:'type-paseo',
+    arquitectura:'type-arquitectura', spot:'type-spot', vuelo:'type-vuelo', tren:'type-tren',
+    hotel:'type-hotel', boda:'type-boda', alerta:'type-alerta' };
+  return m[type] || 'type-paseo';
+}
+function badgeLabel(type) {
+  const m = { desayuno:'☕ Desayuno', cena:'🍽️ Cena', almuerzo:'🍽️ Almuerzo', comida:'🍽️ Comida',
+    pitstop:'🍷 Pitstop', bar:'🍺 Bar', tour:'🗺 Tour', bici:'🚲 Bici', barco:'⛵ Barco',
+    tienda:'🛍️ Tiendas', museo:'🎨 Museo', galeria:'🖼 Galería', paseo:'🚶 Paseo',
+    arquitectura:'🏛️ Arq.', spot:'📍 Spot', vuelo:'✈️ Vuelo', tren:'🚆 Tren',
+    hotel:'🏨 Hotel', boda:'💒 Boda', alerta:'⚠️ Alerta' };
+  return m[type] || type;
+}
+
+function buildStop(s) {
+  return `
+  <div class="stop-card">
+    <img class="stop-img" src="${getPhoto(s.photo)}" alt="${s.name}" loading="lazy"
+      onerror="this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80'">
+    <div class="stop-body">
+      <span class="stop-type-badge ${badgeClass(s.type)}">${badgeLabel(s.type)}</span>
+      ${s.confirmed ? '<span class="confirmed-tag">✅ CONFIRMADO</span>' : ''}
+      <div class="stop-name">${s.name}</div>
+      <div class="stop-barrio">${s.barrio}</div>
+      ${s.alert ? `<div class="stop-alert">📌 ${s.alert}</div>` : ''}
+      <div class="stop-what">${s.what}</div>
+      <div class="stop-fact">${s.fact}</div>
+      <div class="stop-links">
+        ${s.ig ? `<a class="stop-link ig" href="${s.ig}" target="_blank">${IG} ${s.igH || 'Instagram'}</a>` : ''}
+        ${s.maps ? `<a class="stop-link maps" href="${s.maps}" target="_blank">${MP} Maps</a>` : ''}
+        ${s.bookUrl ? `<a class="stop-link book" href="${s.bookUrl}" target="_blank">${BK} Reservar</a>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildDay(day) {
+  return `
+  <div class="day-section visible" id="${day.id}">
+    <div class="day-header">
+      <div class="day-num">${day.num} · ${day.date}</div>
+      <div class="day-title">${day.title}</div>
+      <div class="day-subtitle">${day.subtitle}</div>
+      <div class="day-zone">${day.zone}</div>
+    </div>
+    ${day.confirmed && day.confirmed.length ? `
+      <div class="confirmed-box">
+        <div class="label">✅ Confirmado</div>
+        ${day.confirmed.map(c => `<div class="confirmed-item">✓ ${c}</div>`).join('')}
+      </div>` : ''}
+    ${day.resv && day.resv.length ? `
+      <div class="resv-box">
+        <div class="label">📌 Reservar / Pendiente</div>
+        ${day.resv.map(r => `<div class="resv-box-item">☐ ${r}</div>`).join('')}
+      </div>` : ''}
+    ${day.stops.map(buildStop).join('')}
+  </div>`;
+}
+
+function buildRecs() {
+  return `<div class="recs-section">
+    ${RECS_DATA.map(dest => `
+      <div class="rec-dest-header">${dest.dest}</div>
+      ${dest.cats.map(cat => `
+        <div class="rec-cat-title">${cat.title}</div>
+        ${cat.items.map(item => `
+          <div class="rec-item">
+            <img class="rec-img" src="${getPhoto(item.photo)}" alt="${item.name}" loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80'">
+            <div class="rec-body">
+              <div class="rec-name">${item.name}</div>
+              <div class="rec-info">${item.info}</div>
+              <div class="rec-links">
+                ${item.ig ? `<a class="rec-link ig" href="${item.ig}" target="_blank">📱 Instagram</a>` : ''}
+                ${item.maps ? `<a class="rec-link maps" href="${item.maps}" target="_blank">📍 Maps</a>` : ''}
+              </div>
+            </div>
+          </div>`).join('')}
+      `).join('')}
+    `).join('')}
+  </div>`;
+}
+
+function showDest(dest) {
+  currentDest = dest;
+  document.querySelectorAll('.dest-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.dest-pill[onclick="showDest('${dest}')"]`).classList.add('active');
+
+  const wrap = document.getElementById('dayNavWrap');
+  const nav = document.getElementById('dayNav');
+  const content = document.getElementById('main-content');
+
+  if (dest === 'recs') {
+    wrap.classList.remove('visible');
+    content.innerHTML = buildRecs();
+    window.scrollTo({ top: document.getElementById('destNav').offsetTop - 10, behavior: 'smooth' });
+    return;
+  }
+
+  const destData = DESTS[dest];
+  if (!destData || !destData.days.length) {
+    wrap.classList.remove('visible');
+    content.innerHTML = '';
+    return;
+  }
+
+  // Build day nav
+  nav.innerHTML = destData.days.map(d => `
+    <div class="day-pill" onclick="showDay('${dest}','${d.id}')">${d.num} · ${d.date}</div>`).join('');
+  wrap.classList.add('visible');
+
+  // Build all days (first visible)
+  content.innerHTML = destData.days.map(buildDay).join('');
+
+  // Show first day
+  showDay(dest, destData.days[0].id, true);
+}
+
+function showDay(dest, dayId, noScroll) {
+  currentDay = dayId;
+  document.querySelectorAll('.day-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+
+  const section = document.getElementById(dayId);
+  if (section) section.classList.add('visible');
+
+  const destData = DESTS[dest];
+  const dayIndex = destData.days.findIndex(d => d.id === dayId);
+  const pills = document.querySelectorAll('.day-pill');
+  if (pills[dayIndex]) pills[dayIndex].classList.add('active');
+
+  if (!noScroll) {
+    window.scrollTo({ top: document.getElementById('dayNavWrap').offsetTop - 10, behavior: 'smooth' });
+  }
+}
+
+buildReservations();
+showDest('ams1');
+</script>
+</body>
+</html>
